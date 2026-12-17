@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /_emdash/
-Disallow: /cart
 
 Sitemap: https://shop.be4huu.workers.dev/sitemap.xml
