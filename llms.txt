@@ -20,7 +20,6 @@
 - [Toyota RAV 4](https://shop.be4huu.workers.dev/shop/category/toyota-rav-4/)
 - [Lexus RX ES IS GS](https://shop.be4huu.workers.dev/shop/category/lexus-rx-es-is-gs/)
 - [Lexus Toyota Suzuki](https://shop.be4huu.workers.dev/shop/category/lexus-toyota-suzuki/)
-- [Range Rover Sport L320](https://shop.be4huu.workers.dev/shop/category/range-rover-sport-l320/)
 - [Nissan X-Trail T31](https://shop.be4huu.workers.dev/shop/category/nissan-x-trail-t31/)
 - [Nissan X-Trail T32 ROGUE](https://shop.be4huu.workers.dev/shop/category/Nissan-X-Trai-T32-ROGUE/)
 - [Lexus RX 300/330/350/400](https://shop.be4huu.workers.dev/shop/category/lexus-rx-300-330-350-400/)
