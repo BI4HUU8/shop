@@ -32,7 +32,7 @@
 <div class="nav__panel" id="nav-panel" hidden><a href="tel:+380441234567">+380 44 123 45 67</a><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../demo/">Демо блоків</a><a href="../">Головна</a></div>
 </nav></header>
 <main id="main" class="page-blocks">
-<section class="wrap sec shop-cart" data-cart data-api="https://crm-public.be4huu.workers.dev/api/public/order" data-order-fields="1"data-each="за шт." data-remove="Видалити" data-success="Замовлення прийнято! Ми зв&#39;яжемося з вами найближчим часом." data-ref="Номер замовлення:" data-error="Не вдалося надіслати замовлення. Спробуйте ще раз." data-price-changed="Ціни змінилися. Перевірте оновлену суму та надішліть замовлення ще раз.">
+<section class="wrap sec shop-cart" data-cart data-api="https://crm-public.be4huu.workers.dev/api/public/order" data-usd-rate="" data-order-fields="1"data-each="за шт." data-remove="Видалити" data-success="Замовлення прийнято! Ми зв&#39;яжемося з вами найближчим часом." data-ref="Номер замовлення:" data-error="Не вдалося надіслати замовлення. Спробуйте ще раз." data-price-changed="Ціни змінилися. Перевірте оновлену суму та надішліть замовлення ще раз.">
 <h1 class="display d3">Ваш кошик</h1>
 <div class="shop-cart__empty" data-cart-empty><p>Ваш кошик порожній. <a href="../">Повернутися на головну</a></p></div>
 <p class="lead" data-cart-done hidden></p>
@@ -48,6 +48,7 @@
 <label><span>Месенджер <span class="shop-cart__optional">(необов&#39;язково)</span></span><select name="messenger"><option value="">—</option><option>Telegram</option><option>Viber</option><option>WhatsApp</option><option>Signal</option></select></label>
 <label data-messenger-contact hidden>Логін у месенджері<input name="messengerContact" autocomplete="off" placeholder="@login"></label>
 <div class="shop-cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile shop-cart__captcha" data-sitekey="0x4AAAAAAG31wc9Vb7DhgZAB" data-size="flexible" data-language="uk"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <button class="btn btn--lg" type="submit">Надіслати замовлення</button>
 <p class="shop-cart__status" data-cart-status role="status"></p>
 </form></div></section>

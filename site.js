@@ -225,18 +225,31 @@
 			// Повний JSON замовлення: поля CRM (crmId, quantity, fullSlug) лишаються, решта — для журналу й звірки цін.
 			const totals = {};
 			c.forEach((x) => (totals[x.currency] = (totals[x.currency] || 0) + x.price * x.qty));
-			payload.items = c.map((x) => ({
-				crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
-				id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
-				currency: x.currency, unitPriceMinor: x.price, unitPrice: x.price / 100,
-				lineTotalMinor: x.price * x.qty, lineTotal: x.price * x.qty / 100,
-			}));
+			// CRM рахує в гривнях: ціна USD-товару йде за курсом сайту (data-usd-rate); без курсу — у валюті товару,
+			// і crm-public такій ціні не довіряє (бере ціну з каталогу CRM).
+			const rate = +L.usdRate || 0;
+			const uahMinor = (x) => (x.currency || "UAH") === "UAH" ? x.price : x.currency === "USD" && rate ? Math.round(x.price * rate) : null;
+			payload.items = c.map((x) => {
+				const u = uahMinor(x), unit = u ?? x.price;
+				return {
+					crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
+					id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
+					currency: u == null ? x.currency : "UAH", unitPriceMinor: unit, unitPrice: unit / 100,
+					lineTotalMinor: unit * x.qty, lineTotal: unit * x.qty / 100,
+					siteCurrency: x.currency, sitePriceMinor: x.price,
+				};
+			});
 			payload.orderId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 			payload.createdAt = new Date().toISOString();
 			payload.locale = document.documentElement.lang || "";
 			payload.itemsCount = c.reduce((n, x) => n + x.qty, 0);
 			payload.totals = Object.entries(totals).map(([currency, minor]) => ({ currency, totalMinor: minor, total: minor / 100 }));
 			payload.userAgent = navigator.userAgent;
+			const ts = form.querySelector(".cf-turnstile");
+			if (ts) {
+				payload.turnstileToken = String(fd.get("cf-turnstile-response") || "");
+				if (!payload.turnstileToken) { st.textContent = L.captcha || "Зачекайте перевірку «я не робот» і надішліть ще раз."; btn.disabled = false; return; }
+			}
 			try {
 				const r = await fetch(L.api, {
 					method: "POST",
@@ -259,6 +272,8 @@
 				st.textContent = L.error;
 			} finally {
 				btn.disabled = false;
+				// токен Turnstile одноразовий — для наступної відправки потрібен новий
+				if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 			}
 		});
 	}
