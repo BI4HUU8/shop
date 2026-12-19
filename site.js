@@ -70,7 +70,7 @@
 			if (it) it.qty++;
 			else {
 				const card = b.closest("article");
-				c.push({ slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href });
+				c.push({ slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href });
 			}
 			save(c);
 			b.dataset.label = b.dataset.label || b.textContent;
@@ -174,6 +174,23 @@
 		const form = cart.querySelector("[data-cart-form]");
 		const msel = form?.querySelector("[name=messenger]"), mbox = form?.querySelector("[data-messenger-contact]");
 		msel?.addEventListener("change", () => { mbox.hidden = !msel.value; });
+		// Доставка: показуємо лише поля обраного способу (місто, відділення, адреса)
+		const dset = form?.querySelector("[data-delivery]");
+		const dpick = () => form.querySelector("[name=delivery]:checked");
+		const dfields = (r) => (r ? (r.dataset.fields || "").split(",").filter(Boolean) : []);
+		const syncDelivery = () => {
+			if (!dset) return;
+			const r = dpick(), f = dfields(r);
+			$$("[data-dfield]", dset).forEach((l) => {
+				const on = f.includes(l.dataset.dfield);
+				l.hidden = !on;
+				l.querySelector("input").required = on;
+			});
+			const bl = dset.querySelector("[data-branch-label]");
+			if (bl && r && r.dataset.branchLabel) bl.textContent = r.dataset.branchLabel;
+		};
+		dset?.addEventListener("change", syncDelivery);
+		syncDelivery();
 		form?.addEventListener("submit", async (e) => {
 			e.preventDefault();
 			const L = cart.dataset, st = cart.querySelector("[data-cart-status]"), btn = form.querySelector("[type=submit]");
@@ -185,15 +202,41 @@
 			const phone = String(fd.get("phone") || "").trim();
 			if (phone.replace(/\D/g, "").length < 10) { st.textContent = L.phoneError || "Вкажіть телефон (мінімум 10 цифр)."; btn.disabled = false; return; }
 			const email = String(fd.get("email") || "").trim(), messenger = String(fd.get("messenger") || "").trim(), mc = String(fd.get("messengerContact") || "").trim();
-			const payload = { name: fd.get("name"), phone };
+			const payload = { name: fd.get("name"), phone }, notes = [], sep = L.orderFields !== "0";
 			if (email) payload.email = email;
 			if (messenger) {
 				payload.messenger = messenger;
 				payload.messengerContact = mc || null;
-				payload.notes = "Зв'язок: " + messenger + (mc ? " (" + mc + ")" : "");
+				notes.push("Зв'язок: " + messenger + (mc ? " (" + mc + ")" : ""));
 			}
+			const dr = dpick(), pr = form.querySelector("[name=payment]:checked");
+			if (dr) {
+				const d = { method: dr.dataset.label, type: dr.dataset.type };
+				dfields(dr).forEach((k) => { const v = String(fd.get(k) || "").trim(); if (v) d[k] = v; });
+				if (sep) payload.delivery = d;
+				notes.push("Доставка: " + [d.method, d.city, d.branch && (dr.dataset.branchLabel || "Відділення") + ": " + d.branch, d.address].filter(Boolean).join(", "));
+			}
+			if (pr) {
+				if (sep) payload.payment = { method: pr.dataset.label };
+				notes.push("Оплата: " + pr.dataset.label);
+			}
+			if (notes.length) payload.notes = notes.join("\n");
 			payload.source = location.href;
-			payload.items = c.map((x) => ({ crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug }));
+			// Повний JSON замовлення: поля CRM (crmId, quantity, fullSlug) лишаються, решта — для журналу й звірки цін.
+			const totals = {};
+			c.forEach((x) => (totals[x.currency] = (totals[x.currency] || 0) + x.price * x.qty));
+			payload.items = c.map((x) => ({
+				crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
+				id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
+				currency: x.currency, unitPriceMinor: x.price, unitPrice: x.price / 100,
+				lineTotalMinor: x.price * x.qty, lineTotal: x.price * x.qty / 100,
+			}));
+			payload.orderId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
+			payload.createdAt = new Date().toISOString();
+			payload.locale = document.documentElement.lang || "";
+			payload.itemsCount = c.reduce((n, x) => n + x.qty, 0);
+			payload.totals = Object.entries(totals).map(([currency, minor]) => ({ currency, totalMinor: minor, total: minor / 100 }));
+			payload.userAgent = navigator.userAgent;
 			try {
 				const r = await fetch(L.api, {
 					method: "POST",
@@ -209,6 +252,7 @@
 				done.hidden = false;
 				form.reset();
 				if (mbox) mbox.hidden = true;
+				syncDelivery();
 				st.textContent = "";
 				save([]);
 			} catch (err) {
