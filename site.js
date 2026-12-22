@@ -225,16 +225,13 @@
 			// Повний JSON замовлення: поля CRM (crmId, quantity, fullSlug) лишаються, решта — для журналу й звірки цін.
 			const totals = {};
 			c.forEach((x) => (totals[x.currency] = (totals[x.currency] || 0) + x.price * x.qty));
-			// CRM рахує в гривнях: ціна USD-товару йде за курсом сайту (data-usd-rate); без курсу — у валюті товару,
-			// і crm-public такій ціні не довіряє (бере ціну з каталогу CRM).
-			const rate = +L.usdRate || 0;
-			const uahMinor = (x) => (x.currency || "UAH") === "UAH" ? x.price : x.currency === "USD" && rate ? Math.round(x.price * rate) : null;
+			const uahMinor = (x) => x.price; // без конвертації: ціна й валюта як на сайті
 			payload.items = c.map((x) => {
 				const u = uahMinor(x), unit = u ?? x.price;
 				return {
 					crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
 					id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
-					currency: u == null ? x.currency : "UAH", unitPriceMinor: unit, unitPrice: unit / 100,
+					currency: x.currency, unitPriceMinor: unit, unitPrice: unit / 100,
 					lineTotalMinor: unit * x.qty, lineTotal: unit * x.qty / 100,
 					siteCurrency: x.currency, sitePriceMinor: x.price,
 				};
@@ -263,6 +260,26 @@
 				const done = cart.querySelector("[data-cart-done]");
 				done.textContent = L.success + (ref ? " " + L.ref + " " + ref : "");
 				done.hidden = false;
+				// Кнопки месенджерів від CRM: чат, відкритий за ними, сам привʼязується до замовлення
+				cart.querySelector("[data-cart-chat]")?.remove();
+				const links = (j.chat && Array.isArray(j.chat.links) ? j.chat.links : []).filter((l) => /^(https:\/\/|viber:)/.test(String(l.url || "")));
+				if (links.length) {
+					const box = document.createElement("div"), p = document.createElement("p"), row = document.createElement("div");
+					box.className = "shop-cart__chat stack";
+					box.setAttribute("data-cart-chat", "");
+					p.textContent = j.chat.text || "";
+					row.className = "row";
+					links.forEach((l) => {
+						const a = document.createElement("a");
+						a.className = "btn btn--lg shop-cart__chat-" + String(l.channel || "").replace(/\W/g, "");
+						a.href = l.url;
+						if (/^https:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
+						a.textContent = l.label || l.channel;
+						row.appendChild(a);
+					});
+					box.append(p, row);
+					done.after(box);
+				}
 				form.reset();
 				if (mbox) mbox.hidden = true;
 				syncDelivery();
