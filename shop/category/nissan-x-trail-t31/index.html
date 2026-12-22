@@ -351,12 +351,13 @@ document.addEventListener("click", (e) => {
 const b = e.target.closest("[data-add-to-cart]");
 if (!b) return;
 const d = b.dataset, c = S.load();
-const it = c.find((x) => x.slug === d.productSlug);
+let it = c.find((x) => x.slug === d.productSlug);
 if (it) it.qty++;
 else {
 const card = b.closest("article");
-c.push({ slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href });
+c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href });
 }
+it.big = "productBig" in d; // не вміщується в поштомат
 S.save(c);
 b.dataset.label = b.dataset.label || b.textContent;
 b.textContent = "✓ У кошику";
@@ -376,7 +377,7 @@ b._t = setTimeout(() => (b.textContent = b.dataset.label), 1600);
 <div class="nav__panel" id="nav-panel" hidden><a href="../../../contact/">Контакти</a><a href="../../../home2/">Замовити сайт</a><a href="../../../">Головна</a></div>
 </nav></header>
 <main id="main" class="page-blocks">
-<section class="wrap sec page-header"><nav class="breadcrumbs" aria-label="Хлібні крихти"><ol><li><a href="../../../">Головна</a></li><li><a href="../../../shop/">Каталог</a></li><li><span aria-current="page">Nissan X-Trail T31</span></li></ol></nav><header class="head"><h1 class="display d2">Nissan X-Trail T31</h1></header></section><section class="sec"><div class="wrap"><ul class="grid grid--tiles" role="list" style="--cols: 4"><li><article><a class="media zoom ratio-1" href="../../../shop/nissan-x-trail-t31-salon/" tabindex="-1" aria-hidden="true"><img src="../../../media/m08-300.webp" alt="Nissan X-Trail T31 бежеві шкіряні сидіння, салон" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="300" height="225" srcset="../../../media/m08-300.webp 300w, ../../../media/m08-800.webp 800w" sizes="auto, (max-width: 640px) 50vw, 400px"></a><div class="stack"><h3 class="title"><a href="../../../shop/nissan-x-trail-t31-salon/">Nissan X-Trail T31 бежеві шкіряні сидіння, салон</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴10&nbsp;500</span></div><button class="btn btn--sm" type="button" data-add-to-cart="" data-product-slug="nissan-x-trail-t31-salon" data-product-id="01M8VHM5237J55PSP3ZQRJQH28" data-product-crm-id="3" data-product-currency="UAH" data-product-sku="3" data-product-title="Nissan X-Trail T31 бежеві шкіряні сидіння, салон" data-product-price-minor="1050000" aria-label="Додати в кошик: Nissan X-Trail T31 бежеві шкіряні сидіння, салон">Додати в кошик</button></div></article></li></ul></div></section>
+<section class="wrap sec page-header"><nav class="breadcrumbs" aria-label="Хлібні крихти"><ol><li><a href="../../../">Головна</a></li><li><a href="../../../shop/">Каталог</a></li><li><span aria-current="page">Nissan X-Trail T31</span></li></ol></nav><header class="head"><h1 class="display d2">Nissan X-Trail T31</h1></header></section><section class="sec"><div class="wrap"><ul class="grid grid--tiles" role="list" style="--cols: 4"><li><article><a class="media zoom ratio-1" href="../../../shop/nissan-x-trail-t31-salon/" tabindex="-1" aria-hidden="true"><img src="../../../media/m08-300.webp" alt="Nissan X-Trail T31 бежеві шкіряні сидіння, салон" loading="lazy" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="300" height="225" srcset="../../../media/m08-300.webp 300w, ../../../media/m08-800.webp 800w" sizes="auto, (max-width: 640px) 50vw, 400px"></a><div class="stack"><h3 class="title"><a href="../../../shop/nissan-x-trail-t31-salon/">Nissan X-Trail T31 бежеві шкіряні сидіння, салон</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴10&nbsp;500</span></div><button class="btn btn--sm" type="button" data-add-to-cart="" data-product-slug="nissan-x-trail-t31-salon" data-product-id="01M8VHM5237J55PSP3ZQRJQH28" data-product-crm-id="3" data-product-currency="UAH" data-product-sku="3" data-product-title="Nissan X-Trail T31 бежеві шкіряні сидіння, салон" data-product-price-minor="1050000" data-product-big="" aria-label="Додати в кошик: Nissan X-Trail T31 бежеві шкіряні сидіння, салон">Додати в кошик</button></div></article></li></ul></div></section>
 
 </main>
 <footer class="site-footer "><div class="wrap">

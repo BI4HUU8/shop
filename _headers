@@ -1,0 +1,7 @@
+# Створено адмінкою: Cloudflare Workers/Pages, Netlify
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

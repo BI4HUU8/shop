@@ -75,6 +75,9 @@ h2 { text-align: center; }
 .w-prose { max-width: 68ch; }
 }
 @layer lib {
+.visually-hidden { clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px; position: absolute; overflow: hidden; }
+}
+@layer lib {
 .prose { font-size: var(--fs-base); line-height: 1.7; color: var(--color-text-secondary); text-wrap: pretty; }
 .prose > * + * { margin-block-start: 1em; }
 .prose :is(h2, h3, h4) { font-family: var(--font-display); font-weight: var(--font-weight-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: balance; }
@@ -227,6 +230,7 @@ S.update();
 <div class="nav__panel" id="nav-panel" hidden><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../">Головна</a></div>
 </nav></header>
 <main id="main" class="page-blocks">
+<h1 class="visually-hidden">Про нас</h1>
 <section class="wrap sec"><div class="w-prose"><div class="prose"><p>Веломагазин. Ми команда любителів велосипедів, яка займається та живе в світі вело з 2016 року. За цей час ми стали офіційними представниками багатьох європейських брендів, таких як&nbsp;Haibike, KTM, ROMET, Marin, Ghost&nbsp;та багато інших.</p>
 <p>Наші менеджери допоможуть вам підібрати все: від спиць до гірського електробайку. А веломеханіки завжди готові допомогти з ремонтом та обслуговуванням вашого велосипеда</p></div></div></section>
 
