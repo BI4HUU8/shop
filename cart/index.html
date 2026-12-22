@@ -27,9 +27,9 @@
 <a class="skip-link" href="#main">Перейти до вмісту</a>
 <header class="site-header "><nav class="nav" aria-label="Головне меню">
 <a class="nav__logo" href="../"><img class="nav__logo-img" src="../media/m01-300.webp" srcset="../media/m01-300.webp 300w, ../media/m01-800.webp 800w" sizes="84px" width="300" height="143" alt="Auto Save"></a>
-<div class="nav__links"><a href="tel:+380441234567">+380 44 123 45 67</a><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../demo/">Демо блоків</a><a href="../">Головна</a></div>
+<div class="nav__links"><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../demo/">Демо блоків</a><a href="../">Головна</a></div>
 <div class="nav__actions"><a class="nav__cart" href="../cart/" aria-label="Кошик"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></svg><span class="nav__cart-count" data-cart-count hidden>0</span></a><button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Меню"><span class="nav__menu-open"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="nav__menu-close"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button></div>
-<div class="nav__panel" id="nav-panel" hidden><a href="tel:+380441234567">+380 44 123 45 67</a><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../demo/">Демо блоків</a><a href="../">Головна</a></div>
+<div class="nav__panel" id="nav-panel" hidden><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../demo/">Демо блоків</a><a href="../">Головна</a></div>
 </nav></header>
 <main id="main" class="page-blocks">
 <section class="wrap sec shop-cart" data-cart data-api="https://crm-public.be4huu.workers.dev/api/public/order" data-np="https://crm-public.be4huu.workers.dev/api/public/np" data-order-fields="1" data-each="за шт." data-remove="Видалити" data-success="Замовлення прийнято! Ми зв&#39;яжемося з вами найближчим часом." data-ref="Номер замовлення:" data-error="Не вдалося надіслати замовлення. Спробуйте ще раз." data-price-changed="Ціни змінилися. Перевірте оновлену суму та надішліть замовлення ще раз.">
@@ -45,6 +45,22 @@
 <label>Ім&#39;я<input name="name" required autocomplete="name"></label>
 <label>Телефон<input name="phone" type="tel" required minlength="10" autocomplete="tel" placeholder="+380501234567"></label>
 <label><span>Email <span class="shop-cart__optional">(необов&#39;язково)</span></span><input name="email" type="email" autocomplete="email"></label>
+<fieldset class="shop-cart__choices" data-delivery><legend>Доставка</legend>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-branch" data-label="Нова Пошта — відділення" data-type="np_branch" data-fields="city,branch" data-branch-label="Відділення (номер або адреса)" required><span><b>Нова Пошта — відділення</b><small>Вартість — за тарифами перевізника</small></span></label>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b></span></label>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-courier" data-label="Кур&#39;єр Нової Пошти" data-type="np_courier" data-fields="city,street,building,flat" data-branch-label="" required><span><b>Кур&#39;єр Нової Пошти</b><small>Доставка за адресою</small></span></label>
+<div class="shop-cart__delivery-fields">
+<div data-dfield="city" hidden><label>Місто<input name="city" autocomplete="address-level2" placeholder="Київ"></label><div class="shop-cart__suggest" data-np-list="city" hidden></div></div>
+<div data-dfield="branch" hidden><label><span data-branch-label>Номер відділення</span><input name="branch" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="branch" hidden></div></div>
+<div data-dfield="street" hidden><label>Вулиця<input name="street" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="street" hidden></div></div>
+<div data-dfield="building" hidden><label>Будинок<input name="building" autocomplete="off"></label></div>
+<div data-dfield="flat" hidden><label><span>Квартира <span class="shop-cart__optional">(необов'язково)</span></span><input name="flat" autocomplete="off" data-optional></label></div>
+<div data-dfield="address" hidden><label>Вулиця, будинок, квартира<input name="address" autocomplete="street-address"></label></div>
+</div></fieldset>
+<fieldset class="shop-cart__choices" data-payment><legend>Оплата</legend>
+<label class="shop-cart__choice"><input type="radio" name="payment" value="cod" data-label="Накладений платіж" required><span><b>Накладений платіж</b><small>Оплата при отриманні, комісія — за тарифами перевізника</small></span></label>
+<label class="shop-cart__choice"><input type="radio" name="payment" value="card" data-label="Передоплата на карту" required><span><b>Передоплата на карту</b><small>Реквізити надішлемо після підтвердження замовлення</small></span></label>
+</fieldset>
 <div class="shop-cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 
 <button class="btn btn--lg" type="submit">Надіслати замовлення</button>
