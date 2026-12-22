@@ -172,8 +172,6 @@
 			else if (e.target.closest(".shop-cart__remove")) { c.splice(+row.dataset.i, 1); save(c); }
 		});
 		const form = cart.querySelector("[data-cart-form]");
-		const msel = form?.querySelector("[name=messenger]"), mbox = form?.querySelector("[data-messenger-contact]");
-		msel?.addEventListener("change", () => { mbox.hidden = !msel.value; });
 		// Доставка: показуємо лише поля обраного способу (місто, відділення, адреса)
 		const dset = form?.querySelector("[data-delivery]");
 		const dpick = () => form.querySelector("[name=delivery]:checked");
@@ -201,14 +199,9 @@
 			st.textContent = "…";
 			const phone = String(fd.get("phone") || "").trim();
 			if (phone.replace(/\D/g, "").length < 10) { st.textContent = L.phoneError || "Вкажіть телефон (мінімум 10 цифр)."; btn.disabled = false; return; }
-			const email = String(fd.get("email") || "").trim(), messenger = String(fd.get("messenger") || "").trim(), mc = String(fd.get("messengerContact") || "").trim();
+			const email = String(fd.get("email") || "").trim();
 			const payload = { name: fd.get("name"), phone }, notes = [], sep = L.orderFields !== "0";
 			if (email) payload.email = email;
-			if (messenger) {
-				payload.messenger = messenger;
-				payload.messengerContact = mc || null;
-				notes.push("Зв'язок: " + messenger + (mc ? " (" + mc + ")" : ""));
-			}
 			const dr = dpick(), pr = form.querySelector("[name=payment]:checked");
 			if (dr) {
 				const d = { method: dr.dataset.label, type: dr.dataset.type };
@@ -260,28 +253,43 @@
 				const done = cart.querySelector("[data-cart-done]");
 				done.textContent = L.success + (ref ? " " + L.ref + " " + ref : "");
 				done.hidden = false;
-				// Кнопки месенджерів від CRM: чат, відкритий за ними, сам привʼязується до замовлення
+				// Вибір месенджера після покупки: Telegram/Instagram відкривають чат (сам привʼязується до замовлення), Viber без url лише запамʼятовується в CRM
 				cart.querySelector("[data-cart-chat]")?.remove();
-				const links = (j.chat && Array.isArray(j.chat.links) ? j.chat.links : []).filter((l) => /^(https:\/\/|viber:)/.test(String(l.url || "")));
+				const links = (j.chat && Array.isArray(j.chat.links) ? j.chat.links : []).filter((l) => (l.url ? /^(https:\/\/|viber:)/.test(String(l.url)) : j.chat.choose));
+				const choose = (l) => fetch(j.chat.choose, {
+					method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ token: j.chat.token, messenger: l.channel }),
+				}).then((x) => { if (!x.ok) throw new Error(x.status); });
 				if (links.length) {
-					const box = document.createElement("div"), p = document.createElement("p"), row = document.createElement("div");
+					const box = document.createElement("div"), p = document.createElement("p"), row = document.createElement("div"), note = document.createElement("p");
+					note.setAttribute("role", "status");
 					box.className = "shop-cart__chat stack";
 					box.setAttribute("data-cart-chat", "");
 					p.textContent = j.chat.text || "";
 					row.className = "row";
 					links.forEach((l) => {
-						const a = document.createElement("a");
+						const a = document.createElement(l.url ? "a" : "button");
 						a.className = "btn btn--lg shop-cart__chat-" + String(l.channel || "").replace(/\W/g, "");
-						a.href = l.url;
-						if (/^https:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
+						if (l.url) {
+							a.href = l.url;
+							if (/^https:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
+							if (j.chat.choose) a.addEventListener("click", () => { note.textContent = ""; choose(l).catch(() => {}); });
+						} else {
+							a.type = "button";
+							a.addEventListener("click", () => {
+								a.disabled = true;
+								note.textContent = "";
+								choose(l).then(() => { note.textContent = l.done || "Дякуємо!"; }, () => { note.textContent = "Не вдалося зберегти вибір. Спробуйте ще раз."; })
+									.finally(() => { a.disabled = false; });
+							});
+						}
 						a.textContent = l.label || l.channel;
 						row.appendChild(a);
 					});
-					box.append(p, row);
+					box.append(p, row, note);
 					done.after(box);
 				}
 				form.reset();
-				if (mbox) mbox.hidden = true;
 				syncDelivery();
 				st.textContent = "";
 				save([]);
