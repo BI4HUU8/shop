@@ -1,0 +1,10 @@
+{
+  // Налаштування воркера магазину. Сторінки сюди публікує адмінка; цей файл вона не чіпає, а .assetsignore ховає його з сайту
+  "name": "shop",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "./" },
+
+  // У логах адреси — без рядка запиту; пишемо кожен десятий запит
+  "observability": { "enabled": true, "head_sampling_rate": 0.1, "redact_query_string": true }
+}
