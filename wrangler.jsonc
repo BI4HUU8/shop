@@ -3,7 +3,7 @@
   "name": "shop",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
-  "assets": { "directory": "./" },
+  "assets": { "directory": "./", "not_found_handling": "404-page" }, // неіснуюча адреса — 404.html, а не порожня сторінка
 
   // У логах адреси — без рядка запиту; пишемо кожен десятий запит
   "observability": { "enabled": true, "head_sampling_rate": 0.1, "redact_query_string": true }
