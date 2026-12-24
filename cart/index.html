@@ -451,13 +451,14 @@ policyUrl: agree.closest("label").querySelector("a")?.href || "",
 };
 const totals = {};
 c.forEach((x) => (totals[x.currency] = (totals[x.currency] || 0) + x.price * x.qty));
-const uahMinor = (x) => x.price; // без конвертації: ціна й валюта як на сайті
+const rate = +L.usdRate || 0;
+const uahMinor = (x) => (x.currency || "UAH") === "UAH" ? x.price : x.currency === "USD" && rate ? Math.round(x.price * rate) : null;
 payload.items = c.map((x) => {
 const u = uahMinor(x), unit = u ?? x.price;
 return {
 crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
 id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
-currency: x.currency, unitPriceMinor: unit, unitPrice: unit / 100,
+currency: u == null ? x.currency : "UAH", unitPriceMinor: unit, unitPrice: unit / 100,
 lineTotalMinor: unit * x.qty, lineTotal: unit * x.qty / 100,
 siteCurrency: x.currency, sitePriceMinor: x.price,
 };
@@ -544,7 +545,7 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <div class="nav__panel" id="nav-panel" hidden><a href="../contact/">Контакти</a><a href="../home2/">Замовити сайт</a><a href="../">Головна</a></div>
 </nav></header>
 <main id="main" class="page-blocks">
-<section class="wrap sec shop-cart" data-cart data-api="https://crm-public.be4huu.workers.dev/api/public/order" data-np="https://crm-public.be4huu.workers.dev/api/public/np" data-order-fields="1" data-each="за шт." data-remove="Видалити" data-success="Замовлення прийнято! Ми зв&#39;яжемося з вами найближчим часом." data-ref="Номер замовлення:" data-error="Не вдалося надіслати замовлення. Спробуйте ще раз." data-price-changed="Ціни змінилися. Перевірте оновлену суму та надішліть замовлення ще раз.">
+<section class="wrap sec shop-cart" data-cart data-api="https://crm-public.be4huu.workers.dev/api/public/order" data-np="https://crm-public.be4huu.workers.dev/api/public/np" data-order-fields="1" data-usd-rate="41.5" data-each="за шт." data-remove="Видалити" data-success="Замовлення прийнято! Ми зв&#39;яжемося з вами найближчим часом." data-ref="Номер замовлення:" data-error="Не вдалося надіслати замовлення. Спробуйте ще раз." data-price-changed="Ціни змінилися. Перевірте оновлену суму та надішліть замовлення ще раз.">
 <h1 class="display d3">Ваш кошик</h1>
 <div class="shop-cart__empty" data-cart-empty><p>Ваш кошик порожній. <a href="../">Повернутися на головну</a></p></div>
 <p class="lead" data-cart-done tabindex="-1" role="status" hidden></p>
