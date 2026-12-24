@@ -16,12 +16,13 @@
 <meta property="og:title" content="Контакти">
 <meta property="og:description" content="Ask about Halden, partnerships, press, or a building you’d like us to look at.">
 <meta property="og:url" content="https://shop.be4huu.workers.dev/contact/">
-<meta property="og:updated_time" content="2026-12-22T16:10:46.000Z">
+<meta property="og:updated_time" content="2026-12-24T13:25:37.411Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Контакти">
 <meta name="twitter:description" content="Ask about Halden, partnerships, press, or a building you’d like us to look at.">
 <link rel="manifest" href="../manifest.json">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shop.be4huu.workers.dev/#organization","name":"Auto Save","url":"https://shop.be4huu.workers.dev/","logo":{"@type":"ImageObject","url":"https://shop.be4huu.workers.dev/media/m01.png"},"image":"https://shop.be4huu.workers.dev/media/m01.png","description":"Авторозбірка: вживані запчастини для японських автомобілів.","sameAs":["https://github.com/BI4HUU8/","https://Instagram.com/"]},{"@type":"WebSite","@id":"https://shop.be4huu.workers.dev/#website","url":"https://shop.be4huu.workers.dev/","name":"Auto Save","description":"Авторозбірка: вживані запчастини для японських автомобілів.","inLanguage":"uk","publisher":{"@id":"https://shop.be4huu.workers.dev/#organization"}},{"@type":"ContactPage","@id":"https://shop.be4huu.workers.dev/contact/#webpage","url":"https://shop.be4huu.workers.dev/contact/","name":"Контакти","description":"Ask about Halden, partnerships, press, or a building you’d like us to look at.","inLanguage":"uk","isPartOf":{"@id":"https://shop.be4huu.workers.dev/#website"},"datePublished":"2026-11-30T10:23:39.154Z","dateModified":"2026-12-22T16:10:46.000Z","breadcrumb":{"@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://shop.be4huu.workers.dev/"},{"@type":"ListItem","position":2,"name":"Контакти","item":"https://shop.be4huu.workers.dev/contact/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shop.be4huu.workers.dev/#organization","name":"Auto Save","url":"https://shop.be4huu.workers.dev/","logo":{"@type":"ImageObject","url":"https://shop.be4huu.workers.dev/media/m01.png"},"image":"https://shop.be4huu.workers.dev/media/m01.png","description":"Авторозбірка: вживані запчастини для японських автомобілів.","sameAs":["https://github.com/BI4HUU8/"]},{"@type":"WebSite","@id":"https://shop.be4huu.workers.dev/#website","url":"https://shop.be4huu.workers.dev/","name":"Auto Save","description":"Авторозбірка: вживані запчастини для японських автомобілів.","inLanguage":"uk","publisher":{"@id":"https://shop.be4huu.workers.dev/#organization"}},{"@type":"ContactPage","@id":"https://shop.be4huu.workers.dev/contact/#webpage","url":"https://shop.be4huu.workers.dev/contact/","name":"Контакти","description":"Ask about Halden, partnerships, press, or a building you’d like us to look at.","inLanguage":"uk","isPartOf":{"@id":"https://shop.be4huu.workers.dev/#website"},"datePublished":"2026-11-30T10:23:39.154Z","dateModified":"2026-12-24T13:25:37.411Z","breadcrumb":{"@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://shop.be4huu.workers.dev/"},{"@type":"ListItem","position":2,"name":"Контакти","item":"https://shop.be4huu.workers.dev/contact/"}]}]}</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 @layer astro.images, reset, base, legacy, lib, blocks, chrome;
 @layer reset {
@@ -91,11 +92,15 @@ h2 { text-align: center; }
 }
 @layer lib {
 .stack { display: grid; gap: 12px; }
+.stack > .btn { justify-self: start; }
 }
 @layer lib {
 .display, .heading { font-family: var(--font-display); font-weight: var(--font-weight-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); text-wrap: balance; overflow-wrap: break-word; }
 .heading { font-size: var(--font-size-h2); }
 .d1 { font-size: var(--font-size-display); }
+}
+@layer lib {
+.lead { max-width: 50ch; font-size: var(--fs-lg); line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
 }
 @layer lib {
 .body { font-size: var(--fs-base); line-height: 1.6; color: var(--color-text-secondary); text-wrap: pretty; }
@@ -108,12 +113,20 @@ h2 { text-align: center; }
 }
 @layer lib {
 .head { max-width: 780px; margin-inline: auto; margin-bottom: clamp(28px, 4vw, 48px); text-align: center; }
+.head .lead { margin-inline: auto; }
 }
 @layer lib {
 :is(.heading, .display) + :is(.lead, .body) { margin-top: 20px; }
 :is(.dot, .num, .media) + :is(.title, .stack) { margin-top: 20px; }
 .title + :is(.text, .meta) { margin-top: 8px; }
 .body + .body { margin-top: 12px; }
+:is(.body, .text, .lead) + :is(.checks, .link, .btn, .row):not(.foot) { margin-top: 28px; }
+}
+@layer lib {
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; padding: 14px 26px; border: 0; border-radius: var(--radius-full); background: var(--color-brand); color: var(--color-on-brand); font-family: inherit; font-size: var(--fs-sm); font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; opacity: .8; transition: background-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), scale var(--transition-fast); }
+.btn:hover { background: var(--color-brand-strong); opacity: 1; }
+.btn:active { scale: .96; }
+.btn--lg { min-height: 50px; padding-inline: 24px; }
 }
 @layer lib {
 .card { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); transition: box-shadow var(--transition-base), translate var(--transition-base); }
@@ -215,9 +228,27 @@ h2 { text-align: center; }
 .theme-btn[aria-pressed=true] { outline: 1px solid canvastext; }
 }
 }
+@layer legacy {
+.shop-cart__form { gap: 18px; max-width: 560px; margin: 48px 0 0 auto; display: grid; }
+.shop-cart__form h2 { font-size: 18.7px; }
+.shop-cart__form label { gap: 8px; font-size: 14px; font-weight: 500; display: grid; }
+.shop-cart__form input { border: 1px solid var(--color-border); background: var(--color-surface); width: 100%; min-height: 46px; color: var(--color-text); font: inherit; font-size: 16px; border-radius: 12px; padding: 10px 14px; }
+.shop-cart__form .btn { justify-self: start; }
+.shop-cart__status { min-height: 1.5em; color: var(--color-text-secondary); }
+.shop-cart__honeypot { width: 1px; height: 1px; position: absolute; inset-inline-start: -10000px; overflow: hidden; }
+}
 @layer chrome {
 .nav__cart svg, .nav__menu-btn svg { width: 20px; height: 20px; }
 .nav__logo { display: flex; align-items: center; }
+.shop-cart__form label[hidden] { display: none; }
+.shop-cart__form select { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: inherit; padding: 10px 14px; font: inherit; }
+.shop-cart__form .shop-cart__consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; cursor: pointer; }
+.shop-cart__form .shop-cart__consent input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--color-brand, currentColor); }
+.shop-cart__consent a { text-decoration: underline; }
+.contact-form .contact-form__form { max-width: 620px; margin: 0 auto; }
+.contact-form textarea { width: 100%; min-height: 140px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; resize: vertical; }
+.contact-form [data-contact-done] { margin-inline: auto; text-align: center; }
+.contact-form [data-contact-done]:focus { outline: none; }
 }
 :root {
   --color-bg: light-dark(#d3d2d4, #0c0b0a);
@@ -271,6 +302,47 @@ S.render?.();
 };
 S.update();
 })(S);
+(function contactForm({ $$ }) {
+$$("[data-contact-form]").forEach((box) => {
+const L = box.dataset, form = box.querySelector("form"), st = box.querySelector("[data-contact-status]"), done = box.querySelector("[data-contact-done]"), btn = form.querySelector("[type=submit]");
+form.addEventListener("submit", async (e) => {
+e.preventDefault();
+const fd = new FormData(form), val = (k) => String(fd.get(k) || "").trim();
+const stop = (msg, field) => { st.textContent = msg; if (field) form.elements[field].focus(); };
+if (btn.disabled || val("website")) return;
+if (!val("phone") && !val("email")) return stop("Вкажіть телефон або email, щоб ми могли відповісти.", form.elements.phone ? "phone" : "email");
+if (val("phone") && val("phone").replace(/\D/g, "").length < 10) return stop("Вкажіть телефон (мінімум 10 цифр).", "phone");
+const ts = form.querySelector(".cf-turnstile"), token = val("cf-turnstile-response");
+if (ts && !token) return stop("Зачекайте перевірку «я не робот» і надішліть ще раз.");
+const agree = form.elements.consent, label = agree.closest("label");
+btn.disabled = true;
+st.textContent = "…";
+try {
+const r = await fetch(L.api, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+name: val("name"), phone: val("phone"), email: val("email"), message: val("message"), source: location.href, turnstileToken: token,
+consent: { given: agree.checked, text: label.textContent.replace(/\s+/g, " ").trim(), policyUrl: label.querySelector("a")?.href || "" },
+}),
+});
+const j = await r.json().catch(() => ({}));
+if (!r.ok) return stop((r.status < 500 && j.error) || "Не вдалося надіслати повідомлення. Спробуйте ще раз.");
+st.textContent = "";
+form.reset();
+form.hidden = true;
+done.hidden = false;
+done.focus({ preventScroll: true });
+box.scrollIntoView({ block: "nearest" });
+} catch (err) {
+stop("Не вдалося надіслати повідомлення. Спробуйте ще раз.");
+} finally {
+btn.disabled = false;
+if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
+}
+});
+});
+})(S);
 });
 </script>
 </head>
@@ -289,11 +361,25 @@ S.update();
 <section class="wrap sec"><ul class="grid grid--auto" role="list"><li class="card pad col"><span class="dot dot--lg dot--sq" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span><h3 class="title">General questions</h3><p class="text">Ask about Halden, partnerships, press, or a building you’d like us to look at.</p></li><li class="card pad col"><span class="dot dot--lg dot--sq" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"></path></svg></span><h3 class="title">Customer support</h3><p class="text">Get help with your account, a meter integration, or a building that’s already connected.</p></li><li class="card pad col"><span class="dot dot--lg dot--sq" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path><path d="M7 7h.01"></path></svg></span><h3 class="title">Sales</h3><p class="text">Talk through pricing, a pilot, procurement or a security review for your portfolio.</p></li></ul></section>
 
 
+<section class="wrap sec contact-form" data-contact-form data-api="https://crm-public.be4huu.workers.dev/api/public/contact"><header class="head"><h2 class="heading">Напишіть нам.</h2></header>
+<p class="lead" data-contact-done tabindex="-1" role="status" hidden>Дякуємо! Ми отримали повідомлення й скоро відповімо.</p>
+<form class="shop-cart__form contact-form__form">
+<label>Ім'я<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>Телефон<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+380501234567"></label>
+<label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label>
+<label>Повідомлення<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
+<div class="shop-cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile shop-cart__captcha" data-sitekey="0x4AAAAAAG31wc9Vb7DhgZAB" data-size="flexible" data-language="uk"></div>
+<label class="shop-cart__consent"><input type="checkbox" name="consent" value="1" required><span>Я погоджуюся на обробку моїх персональних даних для відповіді на звернення. <a href="../privacy/" target="_blank" rel="noopener">Політика конфіденційності</a></span></label>
+<button class="btn btn--lg" type="submit">Надіслати</button>
+<p class="shop-cart__status" data-contact-status role="status"></p>
+</form></section>
+
 <section class="wrap sec"><header class="head"><h2 class="heading">Де нас знайти.</h2></header><div class="split split--map"><div class="pad map-card card"><ul class="stack body"><li>Пн–Пт: 9:00–19:00</li><li>Сб: 10:00–16:00</li><li>Нд: вихідний</li></ul></div></div></section>
 
 </main>
 <footer class="site-footer "><div class="wrap">
-<div class="footer__grid"><div class="footer__brand"><a class="footer__logo" href="../"><img class="footer__logo-img" src="../media/m01-300.webp" srcset="../media/m01-300.webp 300w, ../media/m01-800.webp 800w" sizes="84px" width="300" height="143" alt="Auto Save"></a><p class="footer__tagline">Авторозбірка: вживані запчастини для японських автомобілів.</p><div class="footer__social"><a href="https://github.com/BI4HUU8/" aria-label="GitHub" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-1-2.5c3 0 6-2 6-5.5a4.5 4.5 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.5 4.5 0 0 0 4 9.5C4 13 7 15 10 15a3 3 0 0 0-1 2.5V22"/></svg></a><a href="https://Instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></div></div>
+<div class="footer__grid"><div class="footer__brand"><a class="footer__logo" href="../"><img class="footer__logo-img" src="../media/m01-300.webp" srcset="../media/m01-300.webp 300w, ../media/m01-800.webp 800w" sizes="84px" width="300" height="143" alt="Auto Save"></a><p class="footer__tagline">Авторозбірка: вживані запчастини для японських автомобілів.</p><div class="footer__social"><a href="https://github.com/BI4HUU8/" aria-label="GitHub" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-1-2.5c3 0 6-2 6-5.5a4.5 4.5 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.5 4.5 0 0 0 4 9.5C4 13 7 15 10 15a3 3 0 0 0-1 2.5V22"/></svg></a></div></div>
 <div><h2 class="footer__heading">Покупцям</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="../pro-nas/">Про нас</a></li><li><a class="footer__link" href="../dostavka-i-oplata/">Доставка і оплата</a></li><li><a class="footer__link" href="../publichna-oferta/">Договір публічної оферти</a></li><li><a class="footer__link" href="../povernennya-tovaru/">Повернення товару</a></li><li><a class="footer__link" href="../privacy/">Політика конфіденційності</a></li></ul></div>
 <div><h2 class="footer__heading">Категорії</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="../shop/category/lexus-rx-es-is-gs/">Lexus RX ES IS GS</a></li><li><a class="footer__link" href="../shop/category/range-rover-sport-l320/">Range Rover Sport L320</a></li><li><a class="footer__link" href="../shop/category/nissan-x-trail-t31/">Nissan X-Trail T31</a></li><li><a class="footer__link" href="../shop/category/Nissan-X-Trai-T32-ROGUE/">Nissan X-Trail T32 ROGUE</a></li><li><a class="footer__link" href="../shop/category/lexus-rx-300-330-350-400/">Lexus RX 300/330/350/400</a></li></ul></div>
 <div><h2 class="footer__heading">Контакти</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="../contact/">Контакти</a></li></ul></div></div>
