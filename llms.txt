@@ -27,7 +27,6 @@
 
 ## Товари
 
-- [Тест 24.12: ціна в доларах](https://shop.be4huu.workers.dev/shop/test-24-12-tsina-v-dolarakh/): $100, в наявності
 - [Nissan X-Trail T32 ROGUE РОГ Хтрейл Передній бампер](https://shop.be4huu.workers.dev/shop/nissan-x-trail-t32-bamper-perednii/): ₴5 500, в наявності, Б/в, Nissan
 - [Lexus RX 300/330/350/400H Лексус Стійки Амортизатори](https://shop.be4huu.workers.dev/shop/lexus-rx-amortyzatory-komplekt/): ₴16 500, в наявності, Б/в, Lexus
 - [Nissan X-Trail T31 бежеві шкіряні сидіння, салон](https://shop.be4huu.workers.dev/shop/nissan-x-trail-t31-salon/): ₴10 500, в наявності, Б/в, Nissan
