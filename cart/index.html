@@ -202,15 +202,25 @@ h2 { text-align: center; }
 }
 @layer chrome {
 .nav__cart svg, .nav__menu-btn svg { width: 20px; height: 20px; }
+.nav__cart-count[hidden] { display: none; }
 .nav__logo { display: flex; align-items: center; }
+.footer__link { display: inline-flex; align-items: center; min-height: 28px; }
+.footer__links { row-gap: 2px; }
+@media (pointer: coarse) {
+.footer__link { min-height: 44px; }
+.footer__links { row-gap: 0; }
+.theme-btn { height: 40px; }
+}
 .shop-cart { scroll-margin-block-start: 88px; }
 .shop-cart [data-cart-done]:focus { outline: none; }
 .shop-cart__form label[hidden], .shop-cart__form [data-dfield][hidden], .shop-cart__suggest[hidden] { display: none; }
 .shop-cart__suggest { max-height: 264px; margin-block-start: 6px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
-.shop-cart__suggest button { display: block; width: 100%; padding: 10px 14px; border: 0; border-block-end: 1px solid var(--color-border); background: none; color: inherit; font: inherit; font-size: var(--fs-sm, 14px); text-align: start; cursor: pointer; }
-.shop-cart__suggest button:last-child { border-block-end: 0; }
-.shop-cart__suggest button:hover, .shop-cart__suggest button:focus-visible { background: var(--color-sunken); }
-.shop-cart__suggest p { margin: 0; padding: 10px 14px; font-size: var(--fs-sm, 14px); }
+.shop-cart__suggest [role="option"] { padding: 10px 14px; border-block-end: 1px solid var(--color-border); font-size: var(--fs-sm, 14px); cursor: pointer; }
+.shop-cart__suggest [role="option"]:last-child { border-block-end: 0; }
+.shop-cart__suggest [role="option"]:hover, .shop-cart__suggest [aria-selected="true"] { background: var(--color-sunken); }
+.shop-cart__suggest [aria-selected="true"] { box-shadow: inset 3px 0 0 var(--color-brand, currentColor); }
+.shop-cart__note { margin: 0; font-size: var(--fs-sm, 14px); }
+.shop-cart__note:not(:empty) { margin-block-start: 6px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
 .shop-cart__form select { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: inherit; padding: 10px 14px; font: inherit; }
 .shop-cart__choices { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .shop-cart__choices legend { padding: 0; margin-block-end: 10px; font-weight: 600; }
@@ -269,6 +279,7 @@ panel.addEventListener("click", (e) => e.target.closest("a") && set(false));
 const { $$ } = S;
 const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
 S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
+S.max = 999; // стільки штук одного товару приймає сервер (MAX_QTY у crm-public)
 S.load = () => { try { return JSON.parse(localStorage.getItem("site-cart") || "[]").filter((x) => x && x.slug && x.qty > 0); } catch (e) { return []; } };
 S.save = (c) => { try { localStorage.setItem("site-cart", JSON.stringify(c)); } catch (e) {} S.update(); };
 S.update = () => {
@@ -296,6 +307,7 @@ if (x.url) a.href = x.url;
 row.querySelector(".shop-cart__unit-price").textContent = money(x.price, x.currency) + " " + (L.each || "");
 row.querySelector(".shop-cart__quantity-value").textContent = x.qty;
 row.querySelector('[data-q="-1"]').disabled = x.qty <= 1;
+row.querySelector('[data-q="1"]').disabled = x.qty >= S.max;
 row.querySelector(".shop-cart__line-total").textContent = money(x.price * x.qty, x.currency);
 row.querySelector(".shop-cart__remove").textContent = L.remove || "×";
 return row;
@@ -312,7 +324,7 @@ if (!row) return;
 const c = load(), x = c[+row.dataset.i];
 if (!x) return;
 const qb = e.target.closest("[data-q]");
-if (qb) { x.qty = Math.max(1, x.qty + +qb.dataset.q); save(c); }
+if (qb) { x.qty = Math.max(1, Math.min(S.max, x.qty + +qb.dataset.q)); save(c); }
 else if (e.target.closest(".shop-cart__remove")) { c.splice(+row.dataset.i, 1); save(c); }
 });
 const form = cart.querySelector("[data-cart-form]");
@@ -329,53 +341,70 @@ inp.required = on && !("optional" in inp.dataset);
 });
 const bl = dset.querySelector("span[data-branch-label]");
 if (bl && r && r.dataset.branchLabel) bl.textContent = r.dataset.branchLabel;
-$$("[data-np-list]", dset).forEach((b) => { b.hidden = true; });
+npLists.forEach((l) => l.reset(!!npType()));
 form.elements.city.autocomplete = npType() ? "off" : "address-level2";
 form.elements.name.placeholder = npType(true) ? "Ім'я та прізвище" : "";
 };
 const np = { url: cart.dataset.np || "", fail: false, city: null, ref: {} }; // ref — обрані зі списку відділення й вулиця
 const npType = (any) => { const t = (dpick() || { dataset: {} }).dataset.type || ""; return /^np_/.test(t) && (any || np.url) ? t : ""; };
+const npLists = [];
 const npField = (name, query, onPick) => {
 const box = dset?.querySelector(`[data-np-list="${name}"]`), inp = form?.elements[name];
 if (!box || !inp) return;
-let timer = 0, seq = 0;
-const hide = () => { seq++; clearTimeout(timer); box.hidden = true; };
-const say = (t) => { const p = document.createElement("p"); p.textContent = t; box.replaceChildren(p); box.hidden = false; };
+const note = box.parentElement.querySelector("[data-np-note]"), rows = () => [...box.children];
+let timer = 0, seq = 0, at = -1;
+const mark = (i) => {
+at = i;
+rows().forEach((r, n) => r.setAttribute("aria-selected", String(n === i)));
+if (i < 0) return inp.removeAttribute("aria-activedescendant");
+inp.setAttribute("aria-activedescendant", rows()[i].id);
+rows()[i].scrollIntoView({ block: "nearest" });
+};
+const show = (on) => { box.hidden = !on; if (inp.hasAttribute("role")) inp.setAttribute("aria-expanded", String(on)); mark(-1); };
+const hide = () => { seq++; clearTimeout(timer); note.textContent = ""; show(false); };
+const say = (t) => { show(false); note.textContent = t; };
+const reset = (on) => {
+hide();
+for (const [k, v] of [["role", "combobox"], ["aria-autocomplete", "list"], ["aria-controls", box.id], ["aria-expanded", "false"]]) on ? inp.setAttribute(k, v) : inp.removeAttribute(k);
+};
+npLists.push({ reset });
 const run = async () => {
 const path = npType() && query(inp.value.trim()), my = ++seq;
-if (!path) { box.hidden = true; return; }
+if (!path) { note.textContent = ""; return show(false); }
 if (path.say) return say(path.say);
 try {
 const r = await fetch(np.url + path);
 if (my !== seq) return;
-if (r.status === 429) { box.hidden = true; return; }
+if (r.status === 429) return show(false);
 if (!r.ok) throw new Error(r.status);
 const items = (await r.json()).items || [];
 if (my !== seq) return;
 np.fail = false;
 if (!items.length) return say("Нічого не знайдено. Перевірте назву.");
-box.replaceChildren(...items.map((x) => {
-const b = document.createElement("button");
-b.type = "button";
-b.textContent = x.label || x.name;
-b.addEventListener("click", () => { inp.value = x.name; hide(); onPick?.(x); });
-return b;
+note.textContent = "";
+box.replaceChildren(...items.map((x, i) => {
+const o = document.createElement("div");
+o.id = box.id + "-" + i;
+o.setAttribute("role", "option");
+o.textContent = x.label || x.name;
+o.addEventListener("click", () => { inp.value = x.name; hide(); onPick?.(x); });
+return o;
 }));
+show(true);
 box.scrollTop = 0;
-box.hidden = false;
-} catch (err) { if (my === seq) { np.fail = true; box.hidden = true; } }
+} catch (err) { if (my === seq) { np.fail = true; note.textContent = ""; show(false); } }
 };
 inp.addEventListener("input", () => { if (npType()) onPick?.(null); clearTimeout(timer); timer = setTimeout(run, 300); });
 inp.addEventListener("focus", () => { if (box.hidden) run(); });
 box.parentElement.addEventListener("focusout", (e) => { if (!box.parentElement.contains(e.relatedTarget)) hide(); });
-box.addEventListener("mousedown", (e) => { if (e.target.closest("button")) e.preventDefault(); }); // клік не забирає фокус з поля
-box.parentElement.addEventListener("keydown", (e) => {
-if (box.hidden) return;
-const all = $$("button", box), i = all.indexOf(document.activeElement);
-if (e.key === "Escape") { hide(); }
-else if (e.key === "ArrowDown" && all.length) { e.preventDefault(); all[Math.min(i + 1, all.length - 1)].focus(); }
-else if (e.key === "ArrowUp" && i >= 0) { e.preventDefault(); (i ? all[i - 1] : inp).focus(); }
-else if (e.key === "Enter" && e.target === inp && all.length) { e.preventDefault(); all[0].click(); }
+box.addEventListener("mousedown", (e) => { if (e.target.closest("[role=option]")) e.preventDefault(); }); // клік не забирає фокус з поля
+inp.addEventListener("keydown", (e) => {
+if (box.hidden) { if (e.key === "ArrowDown" && npType()) { e.preventDefault(); run(); } return; }
+const last = rows().length - 1;
+if (e.key === "Escape") hide();
+else if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(at + 1, last)); }
+else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(at - 1, -1)); }
+else if (e.key === "Enter") { e.preventDefault(); rows()[Math.max(at, 0)].click(); } // нічого не обрано — перший рядок
 });
 };
 const npNeedCity = { say: "Спочатку оберіть місто зі списку." };
@@ -562,9 +591,9 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <label class="shop-cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b><small data-why hidden>Не підходить: у кошику є товар, який не вміститься в поштомат.</small></span></label>
 <label class="shop-cart__choice"><input type="radio" name="delivery" value="np-courier" data-label="Кур&#39;єр Нової Пошти" data-type="np_courier" data-fields="city,street,building,flat" data-branch-label="" required><span><b>Кур&#39;єр Нової Пошти</b><small>Доставка за адресою</small></span></label>
 <div class="shop-cart__delivery-fields">
-<div data-dfield="city" hidden><label>Місто<input name="city" autocomplete="address-level2" placeholder="Київ"></label><div class="shop-cart__suggest" data-np-list="city" hidden></div></div>
-<div data-dfield="branch" hidden><label><span data-branch-label>Номер відділення</span><input name="branch" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="branch" hidden></div></div>
-<div data-dfield="street" hidden><label>Вулиця<input name="street" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="street" hidden></div></div>
+<div data-dfield="city" hidden><label>Місто<input name="city" autocomplete="address-level2" placeholder="Київ"></label><div class="shop-cart__suggest" data-np-list="city" id="np-city" role="listbox" aria-label="Місто" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
+<div data-dfield="branch" hidden><label><span data-branch-label>Номер відділення</span><input name="branch" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="branch" id="np-branch" role="listbox" aria-label="Номер відділення" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
+<div data-dfield="street" hidden><label>Вулиця<input name="street" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="street" id="np-street" role="listbox" aria-label="Вулиця" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
 <div data-dfield="building" hidden><label>Будинок<input name="building" autocomplete="off"></label></div>
 <div data-dfield="flat" hidden><label><span>Квартира <span class="shop-cart__optional">(необов'язково)</span></span><input name="flat" autocomplete="off" data-optional></label></div>
 <div data-dfield="address" hidden><label>Вулиця, будинок, квартира<input name="address" autocomplete="street-address"></label></div>
