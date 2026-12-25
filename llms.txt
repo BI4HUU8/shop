@@ -4,22 +4,20 @@
 
 ## Сторінки
 
-- [Контакти](https://shop.be4huu.workers.dev/contact/): Ask about Halden, partnerships, press, or a building you’d like us to look at.
-- [Про нас](https://shop.be4huu.workers.dev/pro-nas/): Веломагазин. Ми команда любителів велосипедів, яка займається та живе в світі вело з 2016 року. За цей час ми стали офіційними представниками багатьох…
-- [Доставка і оплата](https://shop.be4huu.workers.dev/dostavka-i-oplata/): Оплата Готівкою В нашому магазині при самовивозі Післяплата при отриманні товару накладним платежем у відділенні Нової Пошти (додатково сплачується комісія…
+- [Контакти](https://shop.be4huu.workers.dev/contact/): Хочете такий самий інтернет-магазин? Напишіть нам.
+- [Про нас](https://shop.be4huu.workers.dev/pro-nas/): Auto Save — авторозбірка: вживані оригінальні запчастини для японських автомобілів. Ми самі розбираємо авто, перевіряємо кожну деталь і фотографуємо саме…
+- [Доставка і оплата](https://shop.be4huu.workers.dev/dostavka-i-oplata/): Оплата - Накладений платіж при отриманні у відділенні Нової пошти (комісія — за тарифами перевізника) - На картковий рахунок після підтвердження замовлення…
 - [Договір публічної оферти](https://shop.be4huu.workers.dev/publichna-oferta/): ЗАГАЛЬНІ ПОЛОЖЕННЯ 1.1. Договір оферти, є офіційною пропозицією інтернет-магазину, далі за текстом – «Продавець», укласти Договір купівлі-продажу товарів…
 - [Повернення товару](https://shop.be4huu.workers.dev/povernennya-tovaru/): У законодавстві України зазначено дві причини, через які покупець може зробити повернення або обмін купленого ним товару: Якщо товар не відповідає заявленій…
 - [Політика конфіденційності](https://shop.be4huu.workers.dev/privacy/): Тут описано, які персональні дані отримує інтернет-магазин Auto Save, навіщо вони потрібні та як ви можете ними керувати. Ми обробляємо дані відповідно до…
-- [Pricing](https://shop.be4huu.workers.dev/pricing/): Start with one building for free. Every plan includes onboarding, live metering and support from energy engineers.
-- [Замовити сайт](https://shop.be4huu.workers.dev/home2/): Meters, controls and reports, finally in one place.
+- [Pricing](https://shop.be4huu.workers.dev/pricing/): Без передоплати: сайт, редактор і CRM в одному комплекті.
+- [Замовити сайт](https://shop.be4huu.workers.dev/home2/): Сайт, каталог, замовлення й клієнти без зайвих програм.
 - [Головна](https://shop.be4huu.workers.dev/): Авторозбірка: вживані запчастини для японських автомобілів.
 
 ## Категорії каталогу
 
 - [Двигун & Мотор](https://shop.be4huu.workers.dev/shop/category/%D0%B4%D0%B2%D0%B8%D0%B3%D1%83%D0%BD-%D0%BC%D0%BE%D1%82%D0%BE%D1%80/)
-- [Toyota RAV 4](https://shop.be4huu.workers.dev/shop/category/toyota-rav-4/)
 - [Lexus RX ES IS GS](https://shop.be4huu.workers.dev/shop/category/lexus-rx-es-is-gs/)
-- [Lexus Toyota Suzuki](https://shop.be4huu.workers.dev/shop/category/lexus-toyota-suzuki/)
 - [Range Rover Sport L320](https://shop.be4huu.workers.dev/shop/category/range-rover-sport-l320/)
 - [Nissan X-Trail T31](https://shop.be4huu.workers.dev/shop/category/nissan-x-trail-t31/)
 - [Nissan X-Trail T32 ROGUE](https://shop.be4huu.workers.dev/shop/category/Nissan-X-Trai-T32-ROGUE/)
