@@ -2,3 +2,6 @@
 README.md
 wrangler.jsonc
 .nojekyll
+/base.json
+/components.json
+/revisions/*.json
