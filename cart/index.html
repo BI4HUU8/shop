@@ -359,7 +359,6 @@ const bl = dset.querySelector("span[data-branch-label]");
 if (bl && r && r.dataset.branchLabel) bl.textContent = r.dataset.branchLabel;
 npLists.forEach((l) => l.reset(!!npType()));
 form.elements.city.autocomplete = npType() ? "off" : "address-level2";
-form.elements.name.autocomplete = f.includes("surname") ? "given-name" : "name";
 };
 const np = { url: cart.dataset.np || "", fail: false, city: null, ref: {} }; // ref — обрані зі списку відділення й вулиця
 const npType = (any) => { const t = (dpick() || { dataset: {} }).dataset.type || ""; return /^np_/.test(t) && (any || np.url) ? t : ""; };
@@ -485,17 +484,17 @@ const phone = String(fd.get("phone") || "").trim();
 if (phone.replace(/\D/g, "").length < 10) { st.textContent = L.phoneError || "Вкажіть телефон (мінімум 10 цифр)."; btn.disabled = false; return; }
 const email = String(fd.get("email") || "").trim();
 const dr = dpick(), pr = form.querySelector("[name=payment]:checked");
-const name = String(fd.get("name") || "").trim(), needSurname = dfields(dr).includes("surname"), surname = needSurname ? String(fd.get("surname") || "").trim() : "";
+const name = String(fd.get("name") || "").trim(), surname = String(fd.get("surname") || "").trim();
 const words = name.split(/\s+/), rest = words.filter((w) => w.toLowerCase() !== surname.toLowerCase()), firstName = (rest.length ? rest : words).join(" ");
 const payload = { name: surname ? firstName + " " + surname : name, phone }, notes = [], sep = L.orderFields !== "0";
 if (surname) Object.assign(payload, { firstName, lastName: surname });
 if (email) payload.email = email;
 const stop = (msg, field) => { st.textContent = msg; btn.disabled = false; form.elements[field].focus(); };
-if (needSurname && !(name && surname)) return stop("Для Нової Пошти вкажіть ім'я та прізвище отримувача.", name ? "surname" : "name");
+if (!(name && surname)) return stop("Вкажіть ім'я та прізвище.", name ? "surname" : "name");
 if (npType() && !np.fail && !np.city) return stop("Оберіть місто зі списку Нової Пошти.", "city");
 if (dr) {
 const d = { method: dr.dataset.label, type: dr.dataset.type };
-dfields(dr).filter((k) => k !== "surname").forEach((k) => { const v = String(fd.get(k) || "").trim(); if (v) d[k] = v; });
+dfields(dr).forEach((k) => { const v = String(fd.get(k) || "").trim(); if (v) d[k] = v; });
 if (npType() && np.city) {
 Object.assign(d, { region: np.city.region || "", cityRef: np.city.ref });
 ["branch", "street"].forEach((k) => { if (d[k] && np.ref[k]) d[k + "Ref"] = np.ref[k]; });
@@ -628,15 +627,15 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <p class="shop-cart__payment-note">Онлайн-оплати немає. Після відправки замовлення ми зв&#39;яжемося з вами для підтвердження.</p>
 <form class="shop-cart__form" data-cart-form>
 <h2>Контактні дані</h2>
-<label>Ім&#39;я<input name="name" required autocomplete="name"></label>
+<label>Ім&#39;я<input name="name" required autocomplete="given-name"></label>
+<label>Прізвище<input name="surname" required autocomplete="family-name"></label>
 <label>Телефон<input name="phone" type="tel" required minlength="10" autocomplete="tel" placeholder="+380501234567"></label>
 <label><span>Email <span class="shop-cart__optional">(необов&#39;язково)</span></span><input name="email" type="email" autocomplete="email"></label>
 <fieldset class="shop-cart__choices" data-delivery><legend>Доставка</legend>
-<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-branch" data-label="Нова Пошта — відділення" data-type="np_branch" data-fields="surname,city,branch" data-branch-label="Відділення (номер або адреса)" required><span><b>Нова Пошта — відділення</b><small>Вартість — за тарифами перевізника</small></span></label>
-<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="surname,city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b><small data-why hidden>Не підходить: у кошику є товар, який не вміститься в поштомат.</small></span></label>
-<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-courier" data-label="Кур&#39;єр Нової Пошти" data-type="np_courier" data-fields="surname,city,street,building,flat" data-branch-label="" required><span><b>Кур&#39;єр Нової Пошти</b><small>Доставка за адресою</small></span></label>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-branch" data-label="Нова Пошта — відділення" data-type="np_branch" data-fields="city,branch" data-branch-label="Відділення (номер або адреса)" required><span><b>Нова Пошта — відділення</b><small>Вартість — за тарифами перевізника</small></span></label>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b><small data-why hidden>Не підходить: у кошику є товар, який не вміститься в поштомат.</small></span></label>
+<label class="shop-cart__choice"><input type="radio" name="delivery" value="np-courier" data-label="Кур&#39;єр Нової Пошти" data-type="np_courier" data-fields="city,street,building,flat" data-branch-label="" required><span><b>Кур&#39;єр Нової Пошти</b><small>Доставка за адресою</small></span></label>
 <div class="shop-cart__delivery-fields">
-<div data-dfield="surname" hidden><label>Прізвище<input name="surname" autocomplete="family-name"></label></div>
 <div data-dfield="city" hidden><label>Місто<input name="city" autocomplete="address-level2" placeholder="Київ"></label><div class="shop-cart__suggest" data-np-list="city" id="np-city" role="listbox" aria-label="Місто" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
 <div data-dfield="branch" hidden><label><span data-branch-label>Номер відділення</span><input name="branch" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="branch" id="np-branch" role="listbox" aria-label="Номер відділення" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
 <div data-dfield="street" hidden><label>Вулиця<input name="street" autocomplete="off"></label><div class="shop-cart__suggest" data-np-list="street" id="np-street" role="listbox" aria-label="Вулиця" hidden></div><p class="shop-cart__note" data-np-note role="status"></p></div>
