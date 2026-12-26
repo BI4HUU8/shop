@@ -336,6 +336,8 @@ if (!val("phone") && !val("email")) return stop("Вкажіть телефон �
 if (val("phone") && val("phone").replace(/\D/g, "").length < 10) return stop("Вкажіть телефон (мінімум 10 цифр).", "phone");
 const ts = form.querySelector(".cf-turnstile"), token = val("cf-turnstile-response");
 if (ts && !token) return stop("Зачекайте перевірку «я не робот» і надішліть ще раз.");
+const firstName = val("name"), lastName = val("surname");
+if (!firstName || !lastName) return stop("Вкажіть ім'я та прізвище.", firstName ? "surname" : "name");
 const agree = form.elements.consent, label = agree.closest("label");
 btn.disabled = true;
 st.textContent = "…";
@@ -344,7 +346,7 @@ const r = await fetch(L.api, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({
-name: val("name"), phone: val("phone"), email: val("email"), message: val("message"), source: location.href, turnstileToken: token,
+name: firstName + " " + lastName, firstName, lastName, phone: val("phone"), email: val("email"), message: val("message"), source: location.href, turnstileToken: token,
 consent: { given: agree.checked, text: label.textContent.replace(/\s+/g, " ").trim(), policyUrl: label.querySelector("a")?.href || "" },
 }),
 });
@@ -386,7 +388,8 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <section class="wrap sec contact-form" data-contact-form data-api="https://crm-public.be4huu.workers.dev/api/public/contact"><header class="head"><h2 class="heading">Напишіть нам.</h2></header>
 <p class="lead" data-contact-done tabindex="-1" role="status" hidden>Дякуємо! Ми отримали повідомлення й скоро відповімо.</p>
 <form class="shop-cart__form contact-form__form">
-<label>Ім'я<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>Ім'я<input name="name" required maxlength="120" autocomplete="given-name"></label>
+<label>Прізвище<input name="surname" required maxlength="120" autocomplete="family-name"></label>
 <label>Телефон<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+380501234567"></label>
 <label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label>
 <label>Повідомлення<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
