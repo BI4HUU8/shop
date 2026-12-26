@@ -293,6 +293,7 @@ const { $$ } = S;
 const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
 S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
 S.max = 999; // стільки штук одного товару приймає сервер (MAX_QTY у crm-public)
+S.same = (a, b) => a.slug === b.slug && (a.variant || "") === (b.variant || ""); // різні розміри одного товару — різні рядки кошика
 S.load = () => { try { return JSON.parse(localStorage.getItem("site-cart") || "[]").filter((x) => x && x.slug && x.qty > 0); } catch (e) { return []; } };
 S.save = (c) => { try { localStorage.setItem("site-cart", JSON.stringify(c)); } catch (e) {} S.update(); };
 S.update = () => {
@@ -507,14 +508,14 @@ payload.items = c.map((x) => {
 const u = uahMinor(x), unit = u ?? x.price;
 return {
 crmId: x.crmId || "", quantity: x.qty, fullSlug: "/shop/" + x.slug,
-id: x.id || "", slug: x.slug, sku: x.sku || "", title: x.title, url: x.url || "",
+id: x.id || "", slug: x.slug, variant: x.variant || "", sku: x.sku || "", title: x.title, url: x.url || "",
 currency: u == null ? x.currency : "UAH", unitPriceMinor: unit, unitPrice: unit / 100,
 lineTotalMinor: unit * x.qty, lineTotal: unit * x.qty / 100,
 siteCurrency: x.currency, sitePriceMinor: x.price,
 };
 });
 payload.orderId = orderId([
-c.map((x) => [x.crmId || x.slug, x.qty]),
+c.map((x) => [x.crmId || x.slug + (x.variant ? "?" + x.variant : ""), x.qty]),
 [...fd].filter(([k]) => !/^(website|consent|cf-)/.test(k)).map(([k, v]) => [k, k === "phone" ? phone.replace(/\D/g, "") : String(v).trim()]),
 ]);
 payload.checkPrices = true; // ціна на складі інша — сервер відповість 409 price_changed, а не створить замовлення
@@ -538,7 +539,7 @@ const j = await r.json().catch(() => ({}));
 if (r.status === 409 && Array.isArray(j.price_changed)) {
 const now = load();
 j.price_changed.forEach((p) => {
-const x = c[p.index] && now.find((y) => y.slug === c[p.index].slug);
+const x = c[p.index] && now.find((y) => S.same(y, c[p.index]));
 if (x) { x.price = p.unitPriceMinor; x.currency = "UAH"; }
 });
 save(now);

@@ -238,6 +238,7 @@ const { $$ } = S;
 const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
 S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
 S.max = 999; // стільки штук одного товару приймає сервер (MAX_QTY у crm-public)
+S.same = (a, b) => a.slug === b.slug && (a.variant || "") === (b.variant || ""); // різні розміри одного товару — різні рядки кошика
 S.load = () => { try { return JSON.parse(localStorage.getItem("site-cart") || "[]").filter((x) => x && x.slug && x.qty > 0); } catch (e) { return []; } };
 S.save = (c) => { try { localStorage.setItem("site-cart", JSON.stringify(c)); } catch (e) {} S.update(); };
 S.update = () => {

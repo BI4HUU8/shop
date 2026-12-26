@@ -369,6 +369,7 @@ const { $$ } = S;
 const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
 S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
 S.max = 999; // стільки штук одного товару приймає сервер (MAX_QTY у crm-public)
+S.same = (a, b) => a.slug === b.slug && (a.variant || "") === (b.variant || ""); // різні розміри одного товару — різні рядки кошика
 S.load = () => { try { return JSON.parse(localStorage.getItem("site-cart") || "[]").filter((x) => x && x.slug && x.qty > 0); } catch (e) { return []; } };
 S.save = (c) => { try { localStorage.setItem("site-cart", JSON.stringify(c)); } catch (e) {} S.update(); };
 S.update = () => {
@@ -382,12 +383,14 @@ S.update();
 document.addEventListener("click", (e) => {
 const b = e.target.closest("[data-add-to-cart]");
 if (!b) return;
-const d = b.dataset, c = S.load();
-let it = c.find((x) => x.slug === d.productSlug);
+const o = S.option ? S.option(b) : {};
+if (!o) return; // розмір ще не обрано
+const d = { ...b.dataset, ...o }, c = S.load();
+let it = c.find((x) => S.same(x, { slug: d.productSlug, variant: d.productVariant }));
 if (it) it.qty = Math.min(S.max, it.qty + 1);
 else {
 const card = b.closest("article");
-c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href });
+c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href, ...(d.productVariant ? { variant: d.productVariant } : {}) });
 }
 it.big = "productBig" in d; // не вміщується в поштомат
 S.save(c);
