@@ -378,7 +378,7 @@ let it = c.find((x) => S.same(x, { slug: d.productSlug, variant: d.productVarian
 if (it) it.qty = Math.min(S.max, it.qty + 1);
 else {
 const card = b.closest("article");
-c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, url: card ? (card.querySelector("a[href]") || {}).href : location.href, ...(d.productVariant ? { variant: d.productVariant } : {}) });
+c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, ...(d.productImage ? { img: new URL(d.productImage, location.href).href } : {}), url: card ? (card.querySelector("a[href]") || {}).href : location.href, ...(d.productVariant ? { variant: d.productVariant } : {}) });
 }
 it.big = "productBig" in d; // не вміщується в поштомат
 S.save(c);
@@ -487,7 +487,7 @@ lb.querySelector(".lightbox__close").focus();
 <div class="split"><div class="stack"><figure class="media ratio-1 product-main"><a class="media-img product-zoom" href="../../media/m07.webp" data-gallery-zoom aria-label="Відкрити фото на весь екран"><img src="../../media/m07-800.webp" alt="Lexus RX 300/330/350/400H Лексус Стійки Амортизатори" fetchpriority="high" decoding="async" width="800" height="450" data-gallery-main></a></figure></div>
 <div class="stack product-info"><h1 class="display d3">Lexus RX 300/330/350/400H Лексус Стійки Амортизатори</h1><p class="meta">Артикул: 2</p>
 <div class="price product-price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴16 500</span></div>
-<div class="row"><button class="btn btn--lg" type="button" data-add-to-cart data-product-slug="lexus-rx-amortyzatory-komplekt" data-product-id="01M8VJATPCR726D7DHN8W6KCYN" data-product-crm-id="2" data-product-currency="UAH" data-product-sku="2" data-product-title="Lexus RX 300/330/350/400H Лексус Стійки Амортизатори" data-product-price-minor="1650000" data-product-big aria-label="Додати в кошик: Lexus RX 300/330/350/400H Лексус Стійки Амортизатори">В кошик.</button></div>
+<div class="row"><button class="btn btn--lg" type="button" data-add-to-cart data-product-slug="lexus-rx-amortyzatory-komplekt" data-product-id="01M8VJATPCR726D7DHN8W6KCYN" data-product-crm-id="2" data-product-currency="UAH" data-product-sku="2" data-product-title="Lexus RX 300/330/350/400H Лексус Стійки Амортизатори" data-product-price-minor="1650000" data-product-big data-product-image="../../media/m07-300.webp" aria-label="Додати в кошик: Lexus RX 300/330/350/400H Лексус Стійки Амортизатори">В кошик.</button></div>
 <div class="prose"><p>400 $ / за 1 шт.</p>
 <p>В продажі є комплект амортизаторів для лексус РХ 300/330/350/400H. Стан хороший, не течуть, пружини цілі.</p>
 <p>Чудовий варіант на заміну з пневми на звичайні стойки пружини. Продаються тільки комплектом 4 шт.</p>

@@ -17,10 +17,16 @@
 <meta property="og:title" content="Ваш кошик">
 <meta property="og:description" content="Авторозбірка: вживані запчастини для японських автомобілів.">
 <meta property="og:url" content="https://shop.be4huu.workers.dev/cart/">
+<meta property="og:image" content="https://shop.be4huu.workers.dev/media/m06.webp">
+<meta property="og:image:alt" content="Ваш кошик">
 <meta property="og:updated_time" content="2026-12-23T10:09:28.000Z">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:width" content="939">
+<meta property="og:image:height" content="700">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ваш кошик">
 <meta name="twitter:description" content="Авторозбірка: вживані запчастини для японських автомобілів.">
+<meta name="twitter:image" content="https://shop.be4huu.workers.dev/media/m06.webp">
+<meta name="twitter:image:alt" content="Ваш кошик">
 <style>
 @layer images, reset, base, legacy, lib, blocks, chrome;
 @layer reset {
@@ -216,7 +222,9 @@ h2 { text-align: center; }
 }
 .shop-cart { scroll-margin-block-start: 88px; }
 .shop-cart [data-cart-done]:focus { outline: none; }
-.cart__form label[hidden], .cart__form [data-dfield][hidden], .cart__suggest[hidden] { display: none; }
+.cart__item { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cart__photo { flex: none; width: 64px; height: 80px; object-fit: cover; border-radius: 10px; background: var(--color-sunken); }
+.cart__form label[hidden], .cart__choices[hidden], .cart__form [data-dfield][hidden], .cart__suggest[hidden] { display: none; }
 .cart__suggest { max-height: 264px; margin-block-start: 6px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
 .cart__suggest [role="option"] { padding: 10px 14px; border-block-end: 1px solid var(--color-border); font-size: var(--fs-sm, 14px); cursor: pointer; }
 .cart__suggest [role="option"]:last-child { border-block-end: 0; }
@@ -238,6 +246,7 @@ h2 { text-align: center; }
 .cart__consent a { text-decoration: underline; }
 .cart__delivery { display: grid; gap: 12px; }
 .cart__delivery:not(:has([data-dfield]:not([hidden]))) { display: none; }
+.cart__form textarea { width: 100%; min-height: 88px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; resize: vertical; }
 }
 :root {
   --color-bg: light-dark(#eff7f5, #070d0b);
@@ -316,10 +325,18 @@ cart.querySelector("[data-cart-lines]").replaceChildren(...c.map((x, i) => {
 const row = document.createElement("div");
 row.className = "cart__line";
 row.dataset.i = i;
-row.innerHTML = '<div><a class="cart__title"></a><div class="cart__unit-price"></div></div><div class="cart__qty"><button type="button" data-q="-1" aria-label="Менше">−</button><span class="cart__count"></span><button type="button" data-q="1" aria-label="Більше">+</button></div><b class="cart__line-total"></b><button type="button" class="cart__remove"></button>';
+row.innerHTML = '<div class="cart__item"><div><a class="cart__title"></a><div class="cart__unit-price"></div></div></div><div class="cart__qty"><button type="button" data-q="-1" aria-label="Менше">−</button><span class="cart__count"></span><button type="button" data-q="1" aria-label="Більше">+</button></div><b class="cart__line-total"></b><button type="button" class="cart__remove"></button>';
 const a = row.querySelector("a");
 a.textContent = x.title;
 if (x.url) a.href = x.url;
+if (x.img) {
+const pic = document.createElement("img");
+pic.className = "cart__photo";
+pic.alt = ""; // назва поруч
+pic.addEventListener("error", () => pic.remove()); // фото вже немає на сайті
+pic.src = x.img;
+row.querySelector(".cart__item").prepend(pic);
+}
 row.querySelector(".cart__unit-price").textContent = money(x.price, x.currency) + " " + (L.each || "");
 row.querySelector(".cart__count").textContent = x.qty;
 row.querySelector('[data-q="-1"]').disabled = x.qty <= 1;
@@ -440,19 +457,23 @@ np.ref = {};
 });
 npField("branch", (q) => (np.city ? "/warehouses?city=" + np.city.ref + "&kind=" + (npType() === "np_postomat" ? "postomat" : "branch") + "&q=" + encodeURIComponent(q) : np.fail ? "" : npNeedCity), (x) => { np.ref.branch = x?.ref; });
 npField("street", (q) => (!np.city ? (np.fail ? "" : npNeedCity) : q.length < 2 ? "" : "/streets?city=" + np.city.ref + "&q=" + encodeURIComponent(q)), (x) => { np.ref.street = x?.ref; });
-const postomat = dset?.querySelector('[data-type="np_postomat"]');
-const setOff = (r, off) => {
-r.disabled = off;
-if (off) r.checked = false;
-r.closest("label").querySelector("[data-why]").hidden = !off;
+const postomat = dset?.querySelector('[data-type="np_postomat"]'), pays = form ? $$("[name=payment]", form) : [];
+const setOff = (r, off, gone) => {
+const box = r.closest("label"), why = box.querySelector("[data-why]");
+r.disabled = off || gone;
+if (r.disabled) r.checked = false;
+box.hidden = gone;
+if (why) why.hidden = !off;
 };
 const syncForm = () => {
-if (postomat) {
-setOff(postomat, load().some((x) => x.big));
-$$("[data-cod]", form).forEach((r) => setOff(r, postomat.checked));
-const usual = form.querySelector("[name=payment][checked]");
-if (usual && !usual.disabled && !form.querySelector("[name=payment]:checked")) usual.checked = true;
+if (postomat) setOff(postomat, load().some((x) => x.big), false);
+const pickup = dpick()?.dataset.type === "pickup";
+pays.forEach((r) => setOff(r, "cod" in r.dataset && !!postomat?.checked, !!r.dataset.when && (r.dataset.when === "pickup") !== pickup));
+if (!pays.some((r) => r.checked)) {
+const free = pays.filter((r) => !r.disabled), usual = free.find((r) => r.defaultChecked) || (pickup && free.find((r) => r.dataset.when));
+if (usual) usual.checked = true;
 }
+if (pays.length) pays[0].closest("fieldset").hidden = pays.every((r) => r.closest("label").hidden);
 syncDelivery();
 };
 S.render = () => { renderCart(); syncForm(); };
@@ -508,6 +529,8 @@ if (pr) {
 if (sep) payload.payment = { method: pr.dataset.label };
 notes.push("Оплата: " + pr.dataset.label);
 }
+const comment = String(fd.get("comment") || "").replace(/\s+/g, " ").trim(); // одним рядком: CRM шукає в нотатках рядок «Доставка: …»
+if (comment) notes.push("Примітка: " + comment);
 if (notes.length) payload.notes = notes.join("\n");
 payload.source = location.href;
 const agree = form.elements.consent;
@@ -647,6 +670,7 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <label class="cart__choice"><input type="radio" name="payment" value="cod" data-label="Накладений платіж" data-cod required checked><span><b>Накладений платіж</b><small>Оплата при отриманні, комісія — за тарифами перевізника</small><small data-why hidden>Поштомат не приймає накладений платіж.</small></span></label>
 <label class="cart__choice"><input type="radio" name="payment" value="card" data-label="Передоплата на карту" required><span><b>Передоплата на карту</b><small>Реквізити надішлемо після підтвердження замовлення</small></span></label>
 </fieldset>
+<label><span>Примітка до замовлення <span class="cart__optional">(необов&#39;язково)</span></span><textarea name="comment" maxlength="500" rows="3" placeholder="Колір, принт чи інше побажання"></textarea></label>
 <div class="cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 
 <label class="cart__consent"><input type="checkbox" name="consent" value="1" required><span>Я погоджуюся на обробку моїх персональних даних для виконання замовлення. <a href="../privacy/" target="_blank" rel="noopener">Політика конфіденційності</a></span></label>
