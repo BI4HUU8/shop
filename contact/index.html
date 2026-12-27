@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Хочете такий самий інтернет-магазин? Напишіть нам.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shop.be4huu.workers.dev/#organization","name":"Auto Save","url":"https://shop.be4huu.workers.dev/","logo":{"@type":"ImageObject","url":"https://shop.be4huu.workers.dev/media/m01.png"},"image":"https://shop.be4huu.workers.dev/media/m01.png","description":"Авторозбірка: вживані запчастини для японських автомобілів.","sameAs":["https://github.com/BI4HUU8/"]},{"@type":"WebSite","@id":"https://shop.be4huu.workers.dev/#website","url":"https://shop.be4huu.workers.dev/","name":"Auto Save","description":"Авторозбірка: вживані запчастини для японських автомобілів.","inLanguage":"uk","publisher":{"@id":"https://shop.be4huu.workers.dev/#organization"}},{"@type":"ContactPage","@id":"https://shop.be4huu.workers.dev/contact/#webpage","url":"https://shop.be4huu.workers.dev/contact/","name":"Контакти","description":"Хочете такий самий інтернет-магазин? Напишіть нам.","inLanguage":"uk","isPartOf":{"@id":"https://shop.be4huu.workers.dev/#website"},"datePublished":"2026-11-30T10:23:39.154Z","dateModified":"2026-12-25T11:26:52.000Z","breadcrumb":{"@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://shop.be4huu.workers.dev/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://shop.be4huu.workers.dev/"},{"@type":"ListItem","position":2,"name":"Контакти","item":"https://shop.be4huu.workers.dev/contact/"}]}]}</script>
 <style>
-@layer astro.images, reset, base, legacy, lib, blocks, chrome;
+@layer images, reset, base, legacy, lib, blocks, chrome;
 @layer reset {
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
 }
@@ -228,13 +228,13 @@ h2 { text-align: center; }
 }
 }
 @layer legacy {
-.shop-cart__form { gap: 18px; max-width: 560px; margin: 48px 0 0 auto; display: grid; }
-.shop-cart__form h2 { font-size: 18.7px; }
-.shop-cart__form label { gap: 8px; font-size: 14px; font-weight: 500; display: grid; }
-.shop-cart__form input { border: 1px solid var(--color-border); background: var(--color-surface); width: 100%; min-height: 46px; color: var(--color-text); font: inherit; font-size: 16px; border-radius: 12px; padding: 10px 14px; }
-.shop-cart__form .btn { justify-self: start; }
-.shop-cart__status { min-height: 1.5em; color: var(--color-text-secondary); }
-.shop-cart__honeypot { width: 1px; height: 1px; position: absolute; inset-inline-start: -10000px; overflow: hidden; }
+.cart__form { gap: 18px; max-width: 560px; margin: 48px 0 0 auto; display: grid; }
+.cart__form h2 { font-size: 18.7px; }
+.cart__form label { gap: 8px; font-size: 14px; font-weight: 500; display: grid; }
+.cart__form input { border: 1px solid var(--color-border); background: var(--color-surface); width: 100%; min-height: 46px; color: var(--color-text); font: inherit; font-size: 16px; border-radius: 12px; padding: 10px 14px; }
+.cart__form .btn { justify-self: start; }
+.cart__status { min-height: 1.5em; color: var(--color-text-secondary); }
+.cart__honeypot { width: 1px; height: 1px; position: absolute; inset-inline-start: -10000px; overflow: hidden; }
 }
 @layer chrome {
 .nav__cart svg, .nav__menu-btn svg { width: 20px; height: 20px; }
@@ -247,11 +247,11 @@ h2 { text-align: center; }
 .footer__links { row-gap: 0; }
 .theme-btn { height: 40px; }
 }
-.shop-cart__form label[hidden] { display: none; }
-.shop-cart__form select { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: inherit; padding: 10px 14px; font: inherit; }
-.shop-cart__form .shop-cart__consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; cursor: pointer; }
-.shop-cart__form .shop-cart__consent input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--color-brand, currentColor); }
-.shop-cart__consent a { text-decoration: underline; }
+.cart__form label[hidden] { display: none; }
+.cart__form select { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: inherit; padding: 10px 14px; font: inherit; }
+.cart__form .cart__consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; cursor: pointer; }
+.cart__form .cart__consent input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--color-brand, currentColor); }
+.cart__consent a { text-decoration: underline; }
 .contact-form .contact-form__form { max-width: 620px; margin: 0 auto; }
 .contact-form .contact-form__form[hidden] { display: none; }
 .contact-form textarea { width: 100%; min-height: 140px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; resize: vertical; }
@@ -387,16 +387,16 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 
 <section class="wrap sec contact-form" data-contact-form data-api="https://crm-public.be4huu.workers.dev/api/public/contact"><header class="head"><h2 class="heading">Напишіть нам.</h2></header>
 <p class="lead" data-contact-done tabindex="-1" role="status" hidden>Дякуємо! Ми отримали повідомлення й скоро відповімо.</p>
-<form class="shop-cart__form contact-form__form">
+<form class="cart__form contact-form__form">
 <label>Ім'я<input name="name" required maxlength="120" autocomplete="given-name"></label>
 <label>Прізвище<input name="surname" required maxlength="120" autocomplete="family-name"></label>
 <label>Телефон<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+380501234567"></label>
 <label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label>
 <label>Повідомлення<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
-<div class="shop-cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<label class="shop-cart__consent"><input type="checkbox" name="consent" value="1" required><span>Я погоджуюся на обробку моїх персональних даних для відповіді на звернення. <a href="../privacy/" target="_blank" rel="noopener">Політика конфіденційності</a></span></label>
+<div class="cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="cart__consent"><input type="checkbox" name="consent" value="1" required><span>Я погоджуюся на обробку моїх персональних даних для відповіді на звернення. <a href="../privacy/" target="_blank" rel="noopener">Політика конфіденційності</a></span></label>
 <button class="btn btn--lg" type="submit">Надіслати</button>
-<p class="shop-cart__status" data-contact-status role="status"></p>
+<p class="cart__status" data-contact-status role="status"></p>
 </form></section>
 
 <section class="wrap sec"><header class="head"><h2 class="heading">Де нас знайти.</h2></header><div class="split split--map"><div class="pad map-card card"><ul class="stack body"><li>Пн–Пт: 9:00–19:00</li><li>Сб: 10:00–16:00</li><li>Нд: вихідний</li></ul></div></div></section>
