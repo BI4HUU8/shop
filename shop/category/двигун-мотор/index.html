@@ -54,9 +54,9 @@ main { flex: 1; }
 main:focus { outline: none; }
 main, section[id] { scroll-margin-top: 88px; }
 body a { text-decoration: none !important; }
-a:where(:not([class*=emdash]):not([class*=ec-])) { color: currentColor; text-decoration: none; }
+a { color: currentColor; text-decoration: none; }
 p a:not([class]), li a:not([class]) { color: var(--color-brand); }
-:where(:not([class*=emdash]):not([class*=ec-])):focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); letter-spacing: -.01em; text-wrap: balance; line-height: 1.3; }
