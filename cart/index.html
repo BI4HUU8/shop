@@ -467,8 +467,9 @@ if (why) why.hidden = !off;
 };
 const syncForm = () => {
 if (postomat) setOff(postomat, load().some((x) => x.big), false);
-const pickup = dpick()?.dataset.type === "pickup";
-pays.forEach((r) => setOff(r, "cod" in r.dataset && !!postomat?.checked, !!r.dataset.when && (r.dataset.when === "pickup") !== pickup));
+const type = dpick()?.dataset.type || "", pickup = type === "pickup";
+const fits = (when) => !when || (when === "np" ? !type || /^np_/.test(type) : (when === "pickup") === pickup);
+pays.forEach((r) => setOff(r, "cod" in r.dataset && !!postomat?.checked, !fits(r.dataset.when)));
 if (!pays.some((r) => r.checked)) {
 const free = pays.filter((r) => !r.disabled), usual = free.find((r) => r.defaultChecked) || (pickup && free.find((r) => r.dataset.when));
 if (usual) usual.checked = true;
@@ -658,6 +659,8 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <label class="cart__choice"><input type="radio" name="delivery" value="np-branch" data-label="Нова Пошта — відділення" data-type="np_branch" data-fields="city,branch" data-branch-label="Відділення (номер або адреса)" required><span><b>Нова Пошта — відділення</b><small>Вартість — за тарифами перевізника</small></span></label>
 <label class="cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b><small data-why hidden>Не підходить: у кошику є товар, який не вміститься в поштомат.</small></span></label>
 <label class="cart__choice"><input type="radio" name="delivery" value="np-courier" data-label="Кур&#39;єр Нової Пошти" data-type="np_courier" data-fields="city,street,building,flat" data-branch-label="" required><span><b>Кур&#39;єр Нової Пошти</b><small>Доставка за адресою</small></span></label>
+<label class="cart__choice"><input type="radio" name="delivery" value="pickup" data-label="Самовивіз" data-type="pickup" data-fields="" data-branch-label="" required><span><b>Самовивіз</b><small>Черкаси, зі складу — після дзвінка менеджера</small></span></label>
+<label class="cart__choice"><input type="radio" name="delivery" value="delivery" data-label="Delivery — склад" data-type="carrier" data-fields="city,branch" data-branch-label="Склад або відділення (номер чи адреса)" required><span><b>Delivery — склад</b><small>Для великих вантажів, вартість — за тарифами перевізника</small></span></label>
 <div class="cart__delivery">
 <div data-dfield="city" hidden><label>Місто<input name="city" autocomplete="address-level2" placeholder="Київ"></label><div class="cart__suggest" data-np-list="city" id="np-city" role="listbox" aria-label="Місто" hidden></div><p class="cart__note" data-np-note role="status"></p></div>
 <div data-dfield="branch" hidden><label><span data-branch-label>Номер відділення</span><input name="branch" autocomplete="off"></label><div class="cart__suggest" data-np-list="branch" id="np-branch" role="listbox" aria-label="Номер відділення" hidden></div><p class="cart__note" data-np-note role="status"></p></div>
@@ -667,8 +670,9 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <div data-dfield="address" hidden><label>Вулиця, будинок, квартира<input name="address" autocomplete="street-address"></label></div>
 </div></fieldset>
 <fieldset class="cart__choices" data-payment><legend>Оплата</legend>
-<label class="cart__choice"><input type="radio" name="payment" value="cod" data-label="Накладений платіж" data-cod required checked><span><b>Накладений платіж</b><small>Оплата при отриманні, комісія — за тарифами перевізника</small><small data-why hidden>Поштомат не приймає накладений платіж.</small></span></label>
+<label class="cart__choice"><input type="radio" name="payment" value="cod" data-label="Накладений платіж" data-cod data-when="np" required checked><span><b>Накладений платіж</b><small>Оплата при отриманні, комісія — за тарифами перевізника</small><small data-why hidden>Поштомат не приймає накладений платіж.</small></span></label>
 <label class="cart__choice"><input type="radio" name="payment" value="card" data-label="Передоплата на карту" required><span><b>Передоплата на карту</b><small>Реквізити надішлемо після підтвердження замовлення</small></span></label>
+<label class="cart__choice"><input type="radio" name="payment" value="store" data-label="Оплата в магазині" data-when="pickup" required><span><b>Оплата в магазині</b><small>Готівкою або карткою, коли забиратимете замовлення</small></span></label>
 </fieldset>
 <label><span>Примітка до замовлення <span class="cart__optional">(необов&#39;язково)</span></span><textarea name="comment" maxlength="500" rows="3" placeholder="Колір, принт чи інше побажання"></textarea></label>
 <div class="cart__honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
