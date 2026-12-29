@@ -543,6 +543,10 @@ if (usual) usual.checked = true;
 if (pays.length) pays[0].closest("fieldset").hidden = pays.every((r) => r.closest("label").hidden);
 syncDelivery();
 };
+const waySel = form?.elements.messenger, wayLogin = () => !!waySel && "login" in (waySel.selectedOptions[0]?.dataset || {});
+const syncWay = () => { if (waySel) form.elements.messengerContact.closest("label").hidden = !wayLogin(); };
+waySel?.addEventListener("change", syncWay);
+syncWay();
 S.render = () => { renderCart(); syncForm(); };
 dset?.addEventListener("change", (e) => {
 if (e.target.name !== "delivery") return;
@@ -577,6 +581,12 @@ const words = name.split(/\s+/), rest = words.filter((w) => w.toLowerCase() !== 
 const payload = { name: surname ? firstName + " " + surname : name, phone }, notes = [], sep = L.orderFields !== "0";
 if (surname) Object.assign(payload, { firstName, lastName: surname });
 if (email) payload.email = email;
+const way = String(fd.get("messenger") || ""), login = wayLogin() ? String(fd.get("messengerContact") || "").trim() : "";
+if (way) {
+payload.messenger = way;
+if (login) payload.messengerContact = login;
+notes.push("Зв'язок: " + way + (login ? " (" + login + ")" : ""));
+}
 const stop = (msg, field) => { st.textContent = msg; btn.disabled = false; form.elements[field].focus(); };
 if (!(name && surname)) return stop("Вкажіть ім'я та прізвище.", name ? "surname" : "name");
 if (npType() && !np.fail && !np.city) return stop("Оберіть місто зі списку Нової Пошти.", "city");
@@ -681,6 +691,7 @@ box.append(p, row, note);
 done.after(box);
 }
 form.reset();
+syncWay();
 np.city = null;
 np.ref = {};
 st.textContent = "";
@@ -721,6 +732,8 @@ if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (e) {}
 <label>Прізвище<input name="surname" required autocomplete="family-name"></label>
 <label>Телефон<input name="phone" type="tel" required minlength="10" autocomplete="tel" placeholder="+380501234567"></label>
 <label><span>Email <span class="cart__optional">(необов&#39;язково)</span></span><input name="email" type="email" autocomplete="email"></label>
+<label><span>Зручний спосіб зв'язку <span class="cart__optional">(необов'язково)</span></span><select name="messenger"><option value="">—</option><option>Дзвінок</option><option data-login>Telegram</option><option>Viber</option><option>WhatsApp</option><option data-login>Instagram</option></select></label>
+<label hidden><span>Ваш логін <span class="cart__optional">(необов'язково)</span></span><input name="messengerContact" maxlength="100" autocomplete="off" placeholder="@login"></label>
 <fieldset class="cart__choices" data-delivery><legend>Доставка</legend>
 <label class="cart__choice"><input type="radio" name="delivery" value="np-branch" data-label="Нова Пошта — відділення" data-type="np_branch" data-fields="city,branch" data-branch-label="Відділення (номер або адреса)" required><span><b>Нова Пошта — відділення</b><small>Вартість — за тарифами перевізника</small></span></label>
 <label class="cart__choice"><input type="radio" name="delivery" value="np-postomat" data-label="Нова Пошта — поштомат" data-type="np_postomat" data-fields="city,branch" data-branch-label="Поштомат (номер або адреса)" required><span><b>Нова Пошта — поштомат</b><small data-why hidden>Не підходить: у кошику є товар, який не вміститься в поштомат.</small></span></label>
