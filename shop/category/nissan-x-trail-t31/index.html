@@ -740,6 +740,7 @@ return li;
 S.buy = (g) => {
 if (!g.a) { const no = document.createElement("span"); no.className = "card__soldout"; no.textContent = "Немає в наявності"; return no; }
 if (g.o) { const a = link(g); a.className = "btn btn--sm"; a.textContent = "Обрати розмір"; return a; }
+if (g.n) { const a = link(g); a.className = "btn btn--sm"; a.textContent = "Детальніше"; return a; }
 const b = document.createElement("button");
 b.type = "button";
 b.className = "btn btn--sm";
