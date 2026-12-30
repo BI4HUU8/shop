@@ -809,7 +809,7 @@ let it = c.find((x) => S.same(x, { slug: d.productSlug, variant: d.productVarian
 if (it) it.qty = now ? Math.max(it.qty, n) : Math.min(S.max, it.qty + n); // «Купити зараз» двічі — не подвійне замовлення
 else {
 const card = b.closest("article");
-c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: n, ...(d.productImage ? { img: new URL(d.productImage, location.href).href } : {}), url: d.productUrl || (card ? (card.querySelector("a[href]") || {}).href : location.href), ...(d.productVariant ? { variant: d.productVariant } : {}) });
+c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: n, ...(d.productFeed ? { feed: d.productFeed } : {}), ...(d.productImage ? { img: new URL(d.productImage, location.href).href } : {}), url: d.productUrl || (card ? (card.querySelector("a[href]") || {}).href : location.href), ...(d.productVariant ? { variant: d.productVariant } : {}) });
 }
 it.big = "productBig" in d; // не вміщується в поштомат
 S.save(c);

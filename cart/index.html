@@ -967,6 +967,7 @@ syncWay();
 np.city = null;
 np.ref = {};
 st.textContent = "";
+S.track?.("purchase", c, { transaction_id: String(ref || payload.orderId) });
 save([]); // ховає форму й оновлює поля
 done.focus({ preventScroll: true });
 cart.scrollIntoView();
