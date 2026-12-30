@@ -175,9 +175,6 @@ h2 { text-align: center; }
 .btn--lg { min-height: 50px; padding-inline: 24px; }
 }
 @layer lib {
-.link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; }
-}
-@layer lib {
 .card { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); transition: box-shadow var(--transition-base), translate var(--transition-base); }
 }
 @layer lib {
@@ -322,7 +319,6 @@ h2 { text-align: center; }
 .nav__cart-count[hidden] { display: none; }
 .nav__logo { display: flex; align-items: center; }
 .product-detail .split { --align: start; margin-block-start: 20px; }
-.product-back { font-size: var(--fs-sm, 14px); }
 .product-info { gap: 16px; }
 .product-price { font-size: 1.35em; }
 .breadcrumbs { font-size: var(--fs-sm, 14px); margin-block-end: 12px; }
@@ -423,7 +419,6 @@ html:has(.sheet[open]) { overflow: hidden; }
 .sheet__close:hover { background: var(--color-sunken); }
 .sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 20px; }
 .sheet[data-sheet="quick"] .heading { font-size: clamp(22px, 3vw, 30px); text-align: start; }
-.sheet[data-sheet="quick"] .product-detail > .link { justify-self: end; margin-block-start: 16px; }
 .sheet__note { margin: 0; color: var(--color-text-secondary); }
 .sheet__note:empty { display: none; }
 .goods-list { display: grid; }
@@ -1047,7 +1042,7 @@ b.addEventListener("click", () => { scrollTo({ top: 0 }); });
 </nav></header>
 <main id="main" class="page-blocks">
 <section class="wrap sec product-detail">
-<nav class="breadcrumbs" aria-label="Хлібні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../shop/">Каталог</a></li><li><a href="../../shop/category/nissan-x-trail-t31/">Nissan X-Trail T31</a></li><li><span aria-current="page">Nissan X-Trail T31 бежеві шкіряні сидіння, салон</span></li></ol></nav><p class="product-back"><a class="link" href="../../">← Головна</a></p>
+<nav class="breadcrumbs" aria-label="Хлібні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../shop/">Каталог</a></li><li><a href="../../shop/category/nissan-x-trail-t31/">Nissan X-Trail T31</a></li><li><span aria-current="page">Nissan X-Trail T31 бежеві шкіряні сидіння, салон</span></li></ol></nav>
 <div class="split"><div class="stack"><figure class="media ratio-1 product-main"><a class="media-img product-zoom" href="../../media/m08.webp" data-gallery-zoom aria-label="Відкрити фото на весь екран"><img src="../../media/m08-800.webp" alt="Nissan X-Trail T31 бежеві шкіряні сидіння, салон" fetchpriority="high" decoding="async" width="800" height="600" data-gallery-main></a></figure><ul class="grid product-thumbs" role="list"><li><button type="button" class="media ratio-1" data-gallery-thumb data-i="0" data-md="../../media/m08-800.webp" data-full="../../media/m08.webp" aria-label="Фото 1" aria-current="true"><img src="../../media/m08-300.webp" alt="Nissan X-Trail T31 бежеві шкіряні сидіння, салон, фото 1" loading="lazy" decoding="async" width="300" height="225"></button></li><li><button type="button" class="media ratio-1" data-gallery-thumb data-i="1" data-md="../../media/m03-800.webp" data-full="../../media/m03.webp" aria-label="Фото 2"><img src="../../media/m03-300.webp" alt="Nissan X-Trail T31 бежеві шкіряні сидіння, салон, фото 2" loading="lazy" decoding="async" width="300" height="225"></button></li></ul></div>
 <div class="stack product-info"><h1 class="display d3">Nissan X-Trail T31 бежеві шкіряні сидіння, салон</h1><p class="meta">Артикул: 3</p>
 <div class="price product-price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴10 500</span></div>
